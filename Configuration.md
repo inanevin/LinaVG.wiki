@@ -1,0 +1,123 @@
+LinaVG provides a variety of configuration variables to tweak the rendering logic. All these can be found under the **Configuration** struct in **Core/Common.hpp** file. Some of them are crucially important and this document goes over a few of those.
+
+## Display Config
+
+LinaVG uses the current display size for Viewport and Scissor operations, so your application needs to set them before initializing LinaVG. Also, whenever your application's display properties change, you should update these variables.
+
+```cpp
+
+/// <summary>
+/// Set this to your application's display pos X (viewport pos).
+/// </summary>
+unsigned int m_displayPosX = 0;
+
+/// <summary>
+/// Set this to your application's display pos Y (viewport pos).
+/// </summary>
+unsigned int m_displayPosY = 0;
+
+/// <summary>
+/// Set this to your application's display width.
+/// </summary>
+unsigned int m_displayWidth = 0;
+
+/// <summary>
+/// Set this to your application's display height.
+/// </summary>
+unsigned int m_displayHeight = 0;
+
+```
+
+Similarly, current frame buffer scale is used to multiply the size of internal shapes, such as AA thickness, extruded lines etc. This scale factor corresponds to operating system's scaling factor on e.g. high-dpi screens.
+
+```cpp
+
+/// <summary>
+/// Set this to your application's framebuffer scale, e.g. OS scaling factor for high-dpi screens.
+/// </summary>
+Vec2 m_framebufferScale = Vec2(1.0f, 1.0f);
+
+```
+
+You should update this variable whenever your frame buffer scale changes, most window management APIs, like GLFW, provide callbacks to receive this info.
+
+## Texture UV
+
+You can flip the Y UV of the rendered textures by using:
+
+```cpp
+
+/// <summary>
+/// Flips the Y coordinate of texture UVs.
+/// </summary>
+bool m_flipTextureUVs = false;
+
+```
+
+## Toggle AA
+
+You can toggle anti-aliasing and set AA width by using:
+
+```cpp
+
+/// <summary>
+/// Enable-disable anti-aliasing.
+/// </summary>
+bool m_enableAA = true;
+
+/// <summary>
+/// Size multiplier for AA vertices.
+/// </summary>
+float m_aaMultiplier = 1.0f;
+
+```
+
+## Unicode Fonts
+
+Normally unicode encoding for iterating chars in a given text is disabled. If your loaded font has non-ASCII characters, enable unicode encoding to support them. More information regarding this is given in LoadFont method.
+
+```cpp
+
+/// <summary>
+/// If true, texts will be drawn by interpreting each character w/ 32 bit encoding.
+/// Set this to true if you want to draw unicode characters.
+/// Also you need to load the glyph ranges using customRanges in LoadFont.
+/// Do not forget to send your text with in utf8-format, e.g. c++11 > u8"my string"
+/// </summary>
+bool m_useUnicodeEncoding = false;
+
+```
+
+## Logging
+
+LinaVG uses two callback functions (std::function) to pass information about internal errors and info logs. Set these to your custom functions or lambdas to receive them.
+
+
+```cpp
+
+/// <summary>
+/// Set this to your own function to receive error callbacks from LinaVG.
+/// </summary>
+std::function<void(const LINAVG_STRING&)> m_errorCallback;
+
+/// <summary>
+/// Set this to your own function to receive log callbacks from LinaVG.
+/// </summary>
+std::function<void(const LINAVG_STRING&)> m_logCallback;
+
+```
+
+## Debugging
+
+You can use various debug configs to change rendering functionality or get info about draw calls, triangle count etc.
+
+```cpp
+
+/// <summary>
+/// For debugging purposes, sets to draw polygon/wireframe mode.
+/// </summary>
+bool m_debugWireframeEnabled = false;
+
+```
+
+Look for variables starting with "m_debug..."
