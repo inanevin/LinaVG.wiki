@@ -45,4 +45,4 @@ LinaVG::Terminate();
 
 And this is it! Now you should have this on your screen.
 
-![Img](Docs/Images/Wiki/1.png)
+![](Docs/Images/Wiki/1.png)
