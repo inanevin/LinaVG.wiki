@@ -139,6 +139,7 @@ Your own string class needs to support:
 
 ```cpp
 #define LINAVG_MAP MyUnorderedMap
+```
 
 Your own map class needs to support:
 * [] access by key
