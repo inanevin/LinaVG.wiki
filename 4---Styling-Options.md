@@ -9,7 +9,7 @@ You can simply set a boolean to determine whether the shape will be drawn as fil
 // Setup style.
 StyleOptions style;
 style.m_isFilled = true;
-// DrawSomething(...)
+// DrawSomething(...);
 
 ```
 
@@ -27,21 +27,21 @@ StyleOptions style;
 
 // Next shape will be drawn as flat-red.
 style.m_color = Vec4(1, 0, 0, 1);
-// DrawSomething(...)
+// DrawSomething(...);
 
 // Next shape will be drawn as red-to-blue horizontal gradient.
 style.m_color.m_start = Vec4(1, 0, 0, 1);
 style.m_color.m_end   = Vec4(0, 0, 1, 1);
-// DrawSomething(...)
+// DrawSomething(...);
 
 // Next shape will be drawn as vertical gradient
 style.m_color.m_gradientType = GradientType::Vertical;
-// DrawSomething(...)
+// DrawSomething(...);
 
 // Now radial gradient
 style.m_color.m_gradientType = GradientType::Radial;
 style.m_color.m_radialSize = 1.2f;
-// DrawSomething(...)
+// DrawSomething(...);
 
 ```
 
@@ -57,7 +57,7 @@ You can round the corners of all shapes using the rounding option.
 // Setup style.
 StyleOptions style;
 style.m_rounding = 0.3f;
-// DrawSomething(...)
+// DrawSomething(...);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173206329-5cf5ccfd-2e94-4919-b0b8-da77724850bf.png)
@@ -73,7 +73,7 @@ StyleOptions style;
 style.m_rounding = 0.3f;
 style.m_onlyRoundTheseCorners.push_back(0);
 style.m_onlyRoundTheseCorners.push_back(3);
-// DrawSomething(...)
+// DrawSomething(...);
 style.m_onlyRoundTheseCorners.clear();
 ```
 
@@ -81,3 +81,45 @@ style.m_onlyRoundTheseCorners.clear();
 
 
 This applies to rectangles, triangles and user-defined-convex shapes. The corners to round must be given as a clock-wise order, e.g. in the above example we rounded the first and last corner using top-left as a starting point and by going clock-wise, thus indices 0 and 3.
+
+## Thickness
+
+You can define the edge thickness of the shapes by using the thickness variable. It only affects the non-filled shapes and lines.
+
+```cpp
+// Setup style.
+StyleOptions style;
+style.m_thickness = 3.0f;
+// DrawSomething(...);
+```
+
+![image](https://user-images.githubusercontent.com/3519379/173206532-24d71970-9476-4295-b863-93a7b31e05af.png)
+
+Similar to the `m_color` variable, thickness is also a struct where you can use `m_start` & `m_end` variables to define variable thickness. This only applies to lines.
+
+```cpp
+// Setup style.
+StyleOptions style;
+style.m_thickness.m_start = 3.0f;
+style.m_thickness.m_end = 12.0f;
+// DrawSomething(...);
+```
+
+![image](https://user-images.githubusercontent.com/3519379/173206604-147dea8d-5f2f-433f-b360-b794a006e3a7.png)
+
+## Textures
+
+You can apply textures to your shapes and lines. The only thing you have to do is set the texture handle to a style variable. This handle must be the handle of a texture already generated on the GPU, e.g. the handle returned by `glTexture2D(...)` in OpenGL. You can also set the texture's UV offset & tiling.
+
+```cpp
+// Setup style.
+StyleOptions style;
+style.m_textureHandle = ExampleApp::Get()->GetCheckeredTexture();
+style.m_textureUVOffset = Vec2(0.0f, 0.0f);
+style.m_textureUVTiling = Vec2(2.0f, 2.0f);
+// DrawSomething(...);
+```
+
+Using a texture will bypass any coloring options.
+
+![image](https://user-images.githubusercontent.com/3519379/173206694-64f3cf36-0b2a-474f-8a95-50bc2265ffad.png)
