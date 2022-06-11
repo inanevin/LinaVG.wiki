@@ -10,6 +10,15 @@ LinaVG currently supports OpenGL as a backend, however it's fairly easy to add n
 
 `LinaVG` repository consist of the library project itself along with an example C++ desktop application, using GLFW for window creation. You can download a statically build library & headers from the releases to link to your application, or download the source code right away from Github and build it along with your application.
 
+## Terminology
+
+LinaVG has variety of styling options and possible vector-graphics to draw. The terminology is put into a few categories for the sake of clarity throughout this document:
+
+* **Shapes**: Rectangles, Triangles, Circles/Semi-Circles/Arcs, NGons, User-defined Convex Shapes
+* **Lines**: Single line, multi-lines, bezier curves
+* **Texts**: Traditional (bitmap) and Signed-Distance-Field (SDF) texts.
+* **Styling**: Defines everything regarding colors, thickness, textures, uvoffsets, outlines, text options and alignment.
+
 # Support
 
 I am developing [Lina Engine](https://github.com/inanevin/LinaEngine) and `LinaVG`, along with other open-source game dev toolsets on my free time. You can support me by sponsoring this project. Or by [buying me a coffee.](https://paypal.me/inanevin)
