@@ -4,6 +4,8 @@ Welcome to the `LinaVG` wiki!
 
 `LinaVG` is a vector-graphics library which can be used both for retained and immediate-mode GUI purposes. It provides low-level functionality for vector shape & text rendering with anti-aliasing and rich styling options such as colors, texturing, gradients, outlines, drop-shadows and many more. It was initially made for [Lina Engine](https://github.com/inanevin/LinaEngine), but now is available as a standalone library.
 
+LinaVG currently supports OpenGL as a backend, however it's fairly easy to add new backends. So if you are using Vulkan or DirectX, feel free to check the Core/Backend.hpp file to learn how to add your own backend.
+
 # Repository
 
 `LinaVG` repository consist of the library project itself along with an example C++ desktop application, using GLFW for window creation. You can download a statically build library & headers from the releases to link to your application, or download the source code right away from Github and build it along with your application.
