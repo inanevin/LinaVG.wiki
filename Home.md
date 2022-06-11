@@ -10,7 +10,7 @@ Welcome to the `LinaVG` wiki!
 
 # Support
 
-I am developing [Lina Engine](https://github.com/inanevin/LinaEngine) and LinaVG, along with other open-source game dev toolsets on my free time. You can support me by sponsoring this project. Or by [buying me a coffee.](https://paypal.me/inanevin).
+I am developing [Lina Engine](https://github.com/inanevin/LinaEngine) and LinaVG, along with other open-source game dev toolsets on my free time. You can support me by sponsoring this project. Or by [buying me a coffee.](https://paypal.me/inanevin)
 
 I am also open to consultation and other similar work. [Contact me](mailto:inanevin@gmail.com) to have a chat!
 
