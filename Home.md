@@ -15,4 +15,4 @@ I am developing [Lina Engine](https://github.com/inanevin/LinaEngine) and LinaVG
 I am also open to consultation and other similar work. [Contact me](mailto:inanevin@gmail.com) to have a chat!
 
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://paypal.me/inanevin) 
-[![Discord](https://badgen.net/badge/icon/discord?icon=discord&label)](https://discord.gg/QYeTkEtRMB)
+[![C# Discord](https://badgen.net/discord/members/QYeTkEtRMB)](https://discord.gg/QYeTkEtRMB)
