@@ -123,3 +123,29 @@ style.m_textureUVTiling = Vec2(2.0f, 2.0f);
 Using a texture will bypass any coloring options.
 
 ![image](https://user-images.githubusercontent.com/3519379/173206694-64f3cf36-0b2a-474f-8a95-50bc2265ffad.png)
+
+Set the texture handle to 0 in order to disable textures on the shape.
+
+## Outlines
+
+In order to draw outlines, you need to set an outline thickness greater than 0.0f.
+
+```cpp
+// Setup style.
+StyleOptions style;
+style.m_outlineOptions.m_thickness = 2.0f;
+style.m_outlineOptions.m_color = Vec4(0,0,0,1);
+// DrawSomething(...)
+```
+
+![image](https://user-images.githubusercontent.com/3519379/173206785-37436a34-51ce-4e61-a689-4e8c31b030c9.png)
+
+Outline options have pretty much the same styling options explained above. With an additional option called `m_drawDirection`, which defines whether to draw inner or outer outlines for non-filled shapes. Have no effect on filled shapes.
+
+```cpp
+// Setup style.
+StyleOptions style;
+style.m_outlineOptions.m_thickness = 2.0f;
+style.m_outlineOptions.m_color = Vec4(0,0,0,1);
+// DrawSomething(...)
+```
