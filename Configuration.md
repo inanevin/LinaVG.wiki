@@ -1,4 +1,4 @@
-LinaVG provides a variety of configuration variables to tweak the rendering logic. All these can be found under the **Configuration** struct in **Core/Common.hpp** file. Some of them are crucially important and this document goes over a few of those.
+LinaVG provides a variety of configuration variables to tweak the rendering logic. All these can be found under the **Configuration** struct in **Core/Common.hpp** file. Some of them are crucially important such as Display Config or Framebuffer Scale and this document goes over a few of those.
 
 ## Display Config
 
@@ -121,3 +121,49 @@ bool m_debugWireframeEnabled = false;
 ```
 
 Look for variables starting with "m_debug..."
+
+## Standard Library Functionality
+
+LinaVG uses some standard library functions for internal logic. All these functions are exposed to custom macros which you can define in order to use your own structures instead of std namespace. Defining them will only work if you are building LinaVG along with your application. Use these macros before including "LinaVG.hpp" to override them.
+
+Some small functionality, such as error/log callbacks use `std::function` and are not exposed. Also, utf8-encoding for non-ASCII unicode strings use `std::wstring_convert` and `std::u32string`.
+
+```cpp
+#define LINAVG_STRING MyOwnStringClass
+```
+
+Your own string class needs to support:
+* assignment and append (+) operators
+* c_str() function to return const char*
+* compare() function that returns 0 if comparison checks, 1 if not.
+
+```cpp
+#define LINAVG_MAP MyUnorderedMap
+
+Your own map class needs to support:
+* [] access by key
+* const & non-const iterators
+
+```cpp
+#define LINAVG_MEMCPY MyOwnMemCpyFunction
+```
+
+Needs to be same signature as `std::memcpy`
+
+```cpp
+#define LINAVG_MEMMOVE MyOwnMemMoveFunction
+```
+
+Needs to be same signature as `std::memmove`
+
+```cpp
+#define LINAVG_MALLOC MyOwnMallocFunction
+```
+
+Needs to be same signature as `std::malloc`
+
+```cpp
+#define LINAVG_FREE MyOwnFreeFunction
+```
+
+Needs to be same signature as `std::free`
