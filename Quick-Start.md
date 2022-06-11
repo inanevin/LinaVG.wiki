@@ -46,3 +46,5 @@ LinaVG::Terminate();
 And this is it! Now you should have this on your screen.
 
 ![](https://github.com/inanevin/LinaVG/blob/master/Docs/Images/Wiki/1.png)
+
+There are a lot more to LinaVG in regards to usage, configuration, other shapes/lines/texts and styling. Check out the rest of the Wiki to learn about them all!
