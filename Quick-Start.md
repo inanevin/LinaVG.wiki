@@ -43,7 +43,7 @@ LinaVG::Terminate();
 
 ```
 
-And this is it! Now you should have this on your screen.
+And that's basically it! Now you should have this on your screen, easy peasy.
 
 ![](https://github.com/inanevin/LinaVG/blob/master/Docs/Images/Wiki/1.png)
 
