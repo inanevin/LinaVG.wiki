@@ -46,7 +46,7 @@ cmake ../ -G "Visual Studio 17 2022" -A "x64"
 cmake --build . --target ALL_BUILD
 ```
 
-Building with CMake also downloads the necessary dependency binaries (FreeType and Glad for LinaVG, GLFW for the example application). If you choose to build the examples via another method, make sure to get the dependencies from [Lina Dependencies(https://github.com/inanevin/LinaDependencies/tree/linavg).
+Building with CMake also downloads the necessary dependency binaries (FreeType and Glad for LinaVG, GLFW for the example application). If you choose to build the examples via another method, make sure to get the dependencies from [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/linavg)
 
 ## Additional CMake configurations:
 
