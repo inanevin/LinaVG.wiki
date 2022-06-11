@@ -47,4 +47,4 @@ And that's basically it! Now you should have this on your screen, easy peasy.
 
 ![](https://github.com/inanevin/LinaVG/blob/master/Docs/Images/Wiki/1.png)
 
-There are a lot more to LinaVG in regards to usage, configuration, other shapes/lines/texts and styling. Check out the rest of the Wiki to learn about them all!
+There are a lot more to LinaVG in regards to usage, configuration, other shapes/lines/texts and styling. Check out the rest of the Wiki or the example application to learn about them all.
