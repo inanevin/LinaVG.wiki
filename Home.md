@@ -2,7 +2,7 @@ Welcome to the `LinaVG` wiki!
 
 # LinaVG
 
-`LinaVG` is a vector-graphics library which can be used both for retained and immediate-mode GUI purposes. It is a low-level vector shape & text rendering library with anti-aliasing and rich styling options such as colors, texturing, gradients, outlines, drop-shadows and many more. It was initially made for [Lina Engine](https://github.com/inanevin/LinaEngine), but now is available as a standalone library.
+`LinaVG` is a vector-graphics library which can be used both for retained and immediate-mode GUI purposes. It provides low-level functionality for vector shape & text rendering with anti-aliasing and rich styling options such as colors, texturing, gradients, outlines, drop-shadows and many more. It was initially made for [Lina Engine](https://github.com/inanevin/LinaEngine), but now is available as a standalone library.
 
 # Repository
 
