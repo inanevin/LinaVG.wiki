@@ -9,3 +9,10 @@ Welcome to the `LinaVG` wiki!
 `LinaVG` repository consist of the library project itself along with an example C++ desktop application, using GLFW for window creation. You can download a statically build library & headers from the releases to link to your application, or download the source code right away from Github and build it along with your application.
 
 # Support
+
+I am developing [Lina Engine](https://github.com/inanevin/LinaEngine) and LinaVG, along with other open-source game dev toolsets on my free time. You can support me by sponsoring this project. Or by [buying me a coffee.](https://paypal.me/inanevin).
+
+I am also open to consultation and other similar work. [Contact me](mailto:inanevin@gmail.com) to have a chat!
+
+[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://paypal.me/inanevin) 
+[![Discord](https://badgen.net/badge/icon/discord?icon=discord&label)](https://discord.gg/QYeTkEtRMB)
