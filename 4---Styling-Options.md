@@ -145,7 +145,20 @@ Outline options have pretty much the same styling options explained above. With 
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_outlineOptions.m_thickness = 2.0f;
-style.m_outlineOptions.m_color = Vec4(0,0,0,1);
+style.m_outlineOptions.m_thickness       = 2.0f;
+style.m_outlineOptions.m_drawDirection = OutlineDrawDirection::Inwards;
+// DrawSomething(...)
+
+// Same options as style.m_color
+style.m_outlineOptions.m_color.m_start   = Vec4(1, 0, 0, 1);
+style.m_outlineOptions.m_color.m_end     = Vec4(0, 0, 1, 1);
+// DrawSomething(...)
+
+// Same options as style.m_textureXXX
+style.m_outlineOptions.m_textureHandle   = ExampleApp::Get()->GetCheckeredTexture();
+style.m_outlineOptions.m_textureUVOffset = Vec2(0.0f, 0.0f);
+style.m_outlineOptions.m_textureUVTiling = Vec2(1.0f, 1.0f);
 // DrawSomething(...)
 ```
+
+![image](https://user-images.githubusercontent.com/3519379/173223136-29c93beb-6dab-4044-8983-ffe2d03d3862.png)
