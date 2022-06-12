@@ -16,9 +16,9 @@ opts.m_color = Vec4(0,0,1,1);
 LinaVG::DrawRect(Vec2(400, 300), Vec2(600, 500), opts);
 ```
 
-![image](https://user-images.githubusercontent.com/3519379/173236986-a4911f17-d66f-4a21-96bc-853466ae3416.png)
+![image](https://user-images.githubusercontent.com/3519379/173237284-b810298c-ba98-4979-ad51-7baecbd955fe.png)
 
-As you can see, blue one is rendered on top because even tho they share the same draw order, it was drawn last (function-call wise). However, there is a slight red line intersecting with it. That's the AA border of the red triangle. This is expected, as they share the same draw order and AA's are always drawn on top.
+As you can see, blue one is rendered on top because eventhough they share the same draw order, it was drawn last (function-call wise). However, there is a slight red line intersecting with it. That's the AA border of the red triangle. This is expected, as they share the same draw order and AA's are always drawn on top.
 
 We can fix this by setting a manual draw order:
 
@@ -31,7 +31,7 @@ opts.m_color = Vec4(0,0,1,1);
 LinaVG::DrawRect(Vec2(400, 300), Vec2(600, 500), opts, 0.0f, 1);
 ```
 
-![image](https://user-images.githubusercontent.com/3519379/173237037-b2757188-61ff-4c34-8ee2-122c1dcddf60.png)
+![image](https://user-images.githubusercontent.com/3519379/173237267-a864785c-6015-4cad-8a23-36d7427f6201.png)
 
 As you can see, we supplied 0 for the red rectangle and 1 for the blue one. The system draws the shapes with the higher draw order on top.
 
