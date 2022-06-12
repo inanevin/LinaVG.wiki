@@ -8,6 +8,7 @@ If you are using CMake & need to re-compile binaries, you first need to disable 
 
 Then create new header & source files for your own backend implementation, and include that instead of GL backend in Core/Backend.hpp
 
+```cpp
 #pragma once
 
 #ifndef LinaVGBackend_HPP
@@ -24,8 +25,6 @@ Then create new header & source files for your own backend implementation, and i
 #else
 #include "MyOwnBackendHeader.hpp" // Here's your own backend.
 #endif
-
-```cpp
 
 // The rest is the same
 namespace LinaVG::Internal
