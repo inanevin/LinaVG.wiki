@@ -141,21 +141,21 @@ LinaVG::DrawTextSDF("Thicker SDF text", startPos, sdfOpts, m_rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.m_sdfThickness = 0.7f;
-sdfOpts.m_sdfSoftness  = 0.2f;
+sdfOpts.m_sdfSoftness  = 2.0f;
 sdfOpts.m_color        = Vec4(0.1f, 0.8f, 0.1f, 1.0f);
 LinaVG::DrawTextSDF("Smoother text", startPos, sdfOpts, m_rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.m_color               = Vec4(1, 1, 1, 1);
 sdfOpts.m_sdfThickness        = 0.6f;
-sdfOpts.m_sdfSoftness         = 0.05f;
+sdfOpts.m_sdfSoftness         = 0.5f;
 sdfOpts.m_sdfOutlineThickness = 0.1f;
 sdfOpts.m_sdfOutlineColor     = Vec4(0, 0, 0, 1);
 LinaVG::DrawTextSDF("Outlined SDF text", startPos, sdfOpts, m_rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.m_sdfThickness        = 0.8f;
-sdfOpts.m_sdfSoftness         = 0.05f;
+sdfOpts.m_sdfSoftness         = 0.5f;
 sdfOpts.m_sdfOutlineThickness = 0.3f;
 sdfOpts.m_sdfOutlineColor     = Vec4(0, 0, 0, 1);
 LinaVG::DrawTextSDF("Thicker outline.", startPos, sdfOpts, m_rotateAngle, 1);
@@ -171,6 +171,18 @@ startPos.y = beforeSDFStartPos;
 startPos.x += 550;
 sdfOpts.m_sdfDropShadowThickness = 0.0f;
 sdfOpts.m_sdfOutlineThickness    = 0.0f;
+sdfOpts.m_sdfThickness           = 0.6f;
+sdfOpts.m_wrapWidth              = 150;
+sdfOpts.m_alignment              = TextAlignment::Right;
+LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y = beforeSDFStartPos;
+startPos.x += 300;
+sdfOpts.m_wrapWidth      = 150;
+sdfOpts.m_alignment      = TextAlignment::Right;
+sdfOpts.m_newLineSpacing = 15;
+LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, m_rotateAngle, 1);
+
 sdfOpts.m_sdfThickness           = 0.6f;
 sdfOpts.m_wrapWidth              = 150;
 sdfOpts.m_alignment              = TextAlignment::Right;
