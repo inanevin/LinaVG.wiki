@@ -162,3 +162,7 @@ style.m_outlineOptions.m_textureUVTiling = Vec2(1.0f, 1.0f);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173223136-29c93beb-6dab-4044-8983-ffe2d03d3862.png)
+
+## Texts
+
+Traditional texts and SDF texts have their own respective styling structs, which are explained in the Texts section.
