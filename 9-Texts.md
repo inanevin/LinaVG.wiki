@@ -1,1 +1,190 @@
-s
+LinaVG supports both traditional and SDF texts. Both of them share common properties, but API is separated for the sake of clarity.
+
+Prior to text rendering, you first got to load a font first.
+
+## Font Loading
+
+You can use LoadFont function to load your target fonts. LinaVG uses FreeType for font loading, so you can check their [page](https://freetype.org/freetype2/docs/index.html) to learn about the supported formats.
+
+```cpp
+// For loading from file
+LINAVG_API FontHandle LoadFont(const char* file, bool loadAsSDF, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
+
+// For loading from memory
+LINAVG_API FontHandle LoadFontFromMemory(void* data, size_t dataSize, bool loadAsSDF, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
+```
+
+LoadFont functions return a FontHandle. Store this handle in your own classes, which later on you can use it to supply information about which font to use while drawing a text.
+
+You can use loadAsSDF parameter to load your fonts as SDF, which will be explained later on. Size parameter determines the height of the character glyphs, meanwhile width is automatically calculated based on size. 
+
+Normally, LoadFont function loads all the characters in the ASCII character set (32-128). If your font contains additional characters, you can define a custom range in 32-bit encoding to load those character ranges. Whatever array you pass, each pair of elements will be treated as a range.
+
+```cpp
+//  Additionally loads 5 characters
+GlyphEncoding customRanges[] = {0x015F, 0x015F, 0x011F, 0x011F, 0x0411, 0x0411, 0x25c0, 0x25c0, 0x00E7, 0x00E7 };
+defaultFont                  = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", false, 28, customRanges, 10);
+
+// Additionally loads all characters between 0x015F and 0x00E7
+GlyphEncoding customRanges2[] = {0x015F, 0x00E7F};
+someOtherFont                 = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", false, 28, customRanges2, 2);
+```
+
+Additional glyphs are usually used to render non-ASCII unicode characters. Remember to enable unicode support for text drawing functionality by setting `Config.m_useUnicodeEncoding` to true. Also, remember to send your strings in utf-8 encoding:
+
+```cpp
+LinaVG::DrawTextNormal(u8"My test string", ....);
+```
+
+## Traditional Texts
+
+Rendering simple texts is straight forward. You can call DrawTextNormal method to do so.
+
+```cpp
+LINAVG_API void DrawTextNormal(const LINAVG_STRING& text, const Vec2& position, const TextOptions& opts, float rotateAngle = 0.0f, int drawOrder = 0);
+```
+
+It accepts your text as string, a position, rotateAngle and drawOrder as other shapes & lines. One thing that has not been covered yet is it's style options, which is in its specific struct `TextOptions`.
+
+### TextOptions
+
+Texts also support almost all other styling methods that are present in shapes. You can use TextOptions struct to determine:
+
+* Font
+* Flat color
+* Color, flat colors, vertical and horizontal gradients are supported. Radials won't work and will fall back to vertical.  Usage is the same as [StyleOptions](https://github.com/inanevin/LinaVG/wiki/4---Styling-Options).
+* Character spacing.
+* Maximum width, the text will wrap underneath after reaching this.
+* New line spacing on wrapped texts.
+* Drop shadow options such as color and offset.
+* Text alignment
+
+One thing you gotta keep in mind is setting the target font to use. If your application uses a single font, you can omit this. If you don't set the m_font property in TextOptions, it will always use the latest loaded font. 
+
+If you set a font handle, you have to make sure that that font was loaded as non-SDF (LoadFont -> loadAsSDF = false), otherwise the system will complain and won't draw.
+
+```cpp
+TextOptions textOpts;
+textOpts.m_font = m_textDemoFont;
+LinaVG::DrawTextNormal("This is a normal text.", startPos, textOpts, m_rotateAngle, 1);
+
+startPos.x += 300;
+textOpts.m_dropShadowOffset = Vec2(2, 2);
+LinaVG::DrawTextNormal("Drop shadow.", startPos, textOpts, m_rotateAngle, 1);
+
+startPos.x += 300;
+textOpts.m_color.m_start = Vec4(1, 0, 0, 1);
+textOpts.m_color.m_start = Vec4(0, 0, 1, 1);
+LinaVG::DrawTextNormal("Gradient color.", startPos, textOpts, m_rotateAngle, 1);
+```
+
+![image](https://user-images.githubusercontent.com/3519379/173235326-eeb6430d-3725-4a8e-8bf0-632ce0928ded.png)
+
+
+And here are examples of wrapped texts with different alignments:
+
+```cpp
+startPos.x = screenSize.x * 0.05f;
+startPos.y += 50;
+textOpts.m_wrapWidth       = 100;
+textOpts.m_dropShadowColor = Vec4(1, 0, 0, 1);
+textOpts.m_color           = Vec4(1, 1, 1, 1);
+LinaVG::DrawTextNormal("This is a wrapped text with a colored drop shadow.", startPos, textOpts, m_rotateAngle, 1);
+
+startPos.x += 300;
+textOpts.m_wrapWidth            = 100;
+textOpts.m_alignment            = TextAlignment::Center;
+textOpts.m_dropShadowOffset     = Vec2(0.0f, 0.0f);
+textOpts.m_color.m_start        = Vec4(0.6f, 0.6f, 0.6f, 1);
+textOpts.m_color.m_end          = Vec4(1, 1, 1, 1);
+textOpts.m_color.m_gradientType = GradientType::Vertical;
+const Vec2 size                 = LinaVG::CalculateTextSize("Center alignment and vertical gradient.", textOpts);
+startPos.x += size.x / 2.0f;
+LinaVG::DrawTextNormal("Center alignment and vertical gradient.", startPos, textOpts, m_rotateAngle, 1);
+
+startPos.x += 300;
+textOpts.m_color     = Vec4(0.8f, 0.1f, 0.1f, 1.0f);
+textOpts.m_alignment = TextAlignment::Right;
+const Vec2 size2     = LinaVG::CalculateTextSize("Same, but it's right alignment", textOpts);
+startPos.x += size.x;
+LinaVG::DrawTextNormal("Same, but it's right alignment", startPos, textOpts, m_rotateAngle, 1);
+```
+
+![image](https://user-images.githubusercontent.com/3519379/173235413-5514365b-3b34-4daf-98d0-aa3c1d384aac.png)
+
+## SDF Texts
+
+SDF texts stand for signed-distance-field text rendering. It's an alternative to bitmaps, and produce much higher quality results. The thing with the SDFs is that they will look the same quality even when you scale, zoom or transform them. It's a great method, especially to render high quality UI texts such as big titles, or 3D in-game texts. I would definitely suggest taking a look at [this Valve paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) for more information on them.
+
+In regards to LinaVG, rendering SDF texts is pretty similar to normal texts. Only thing you have to do is to make sure you load your font as SDF:
+
+```cpp
+m_titleFont = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", true, 65);
+```
+
+Then, instead of TextOptions, you need to use `SDFTextOptions`, which is a subclass of TextOptions. So it includes all the functionality mentioned above such as colors, gradients, drop shadows, character & line spacing, alignment and wrapping. Additionally, it offers thickness, softness and outline parameters. You also need to use the DrawTextSDF function this time.
+
+```cpp
+startPos.y += 90;
+startPos.x                       = screenSize.x * 0.05f;
+const float    beforeSDFStartPos = startPos.y;
+SDFTextOptions sdfOpts;
+sdfOpts.m_font         = m_textDemoSDFFont;
+sdfOpts.m_sdfThickness = 0.55f;
+LinaVG::DrawTextSDF("An SDF text.", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y += 50;
+sdfOpts.m_sdfThickness  = 0.6f;
+sdfOpts.m_color.m_start = Vec4(1, 0, 0, 1);
+sdfOpts.m_color.m_end   = Vec4(0, 0, 1, 1);
+LinaVG::DrawTextSDF("Thicker SDF text", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y += 50;
+sdfOpts.m_sdfThickness = 0.7f;
+sdfOpts.m_sdfSoftness  = 0.2f;
+sdfOpts.m_color        = Vec4(0.1f, 0.8f, 0.1f, 1.0f);
+LinaVG::DrawTextSDF("Smoother text", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y += 50;
+sdfOpts.m_color               = Vec4(1, 1, 1, 1);
+sdfOpts.m_sdfThickness        = 0.6f;
+sdfOpts.m_sdfSoftness         = 0.05f;
+sdfOpts.m_sdfOutlineThickness = 0.1f;
+sdfOpts.m_sdfOutlineColor     = Vec4(0, 0, 0, 1);
+LinaVG::DrawTextSDF("Outlined SDF text", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y += 50;
+sdfOpts.m_sdfThickness        = 0.8f;
+sdfOpts.m_sdfSoftness         = 0.05f;
+sdfOpts.m_sdfOutlineThickness = 0.3f;
+sdfOpts.m_sdfOutlineColor     = Vec4(0, 0, 0, 1);
+LinaVG::DrawTextSDF("Thicker outline.", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y += 50;
+sdfOpts.m_sdfDropShadowThickness = 0.6f;
+sdfOpts.m_dropShadowOffset       = Vec2(5, 5);
+sdfOpts.m_sdfOutlineThickness    = 0.0f;
+sdfOpts.m_sdfThickness           = 0.6f;
+LinaVG::DrawTextSDF("Drop shadow.", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y = beforeSDFStartPos;
+startPos.x += 550;
+sdfOpts.m_sdfDropShadowThickness = 0.0f;
+sdfOpts.m_sdfOutlineThickness    = 0.0f;
+sdfOpts.m_sdfThickness           = 0.6f;
+sdfOpts.m_wrapWidth              = 150;
+sdfOpts.m_alignment              = TextAlignment::Right;
+LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, m_rotateAngle, 1);
+
+startPos.y = beforeSDFStartPos;
+startPos.x += 300;
+sdfOpts.m_wrapWidth      = 150;
+sdfOpts.m_alignment      = TextAlignment::Right;
+sdfOpts.m_newLineSpacing = 15;
+LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, m_rotateAngle, 1);
+```
+![image](https://user-images.githubusercontent.com/3519379/173236531-e559dc1a-430c-4212-ab21-3b37a9862bf4.png)
+
+As you can see, you can play with the m_sdfXXX parameters to customize the thickness and softness of the SDF texts. A thickness value of 0.5 will draw the text very similary to a non-SDF text. Depending on the font, below 0.5f might make it invisible, and 1.0f might make it a full-quad. Softness determines the blur of the text, and is rather kept small, such as around 0.2f and 0.4f.
+
+One non-intuitive thing about SDF texts is drop shadows. You would still use the drop shadow parameters given in the parent class TextOptions, however SDF texts have an additional parameter, called `m_sdfDropShadowThickness`, which acts as the `m_sdfThickness` parameter but for the drop-shadow text.
