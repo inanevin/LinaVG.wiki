@@ -4,7 +4,7 @@ LinaVG offers various API calls to draw different types of lines:
 * Multi Line: Supply an array of points to draw a continuous line.
 * Bezier Line: Bezier curve from point p1 to p4, using control points p2 and p3.
 
-All lines support `drawOrder`, and only single lines support `rotateAngle` parameters. These are explained in the [Drawing section.](https://github.com/inanevin/LinaVG/wiki/7-Drawing)
+All lines support `drawOrder`, and only single lines support `rotateAngle` parameters. These are explained in the [Drawing section.](https://github.com/inanevin/LinaVG/wiki/07-Drawing)
 
 Lines use the same [Styling Options](https://github.com/inanevin/LinaVG/wiki/4---Styling-Options) as Shapes, so you can easily supply different colors, gradients, outlines and texturing to them. `Rounding` options don't have any effect on the lines themselves, but only on the Line Caps if you choose to have. Also, `m_isFilled` parameter have no effect as well.
 
