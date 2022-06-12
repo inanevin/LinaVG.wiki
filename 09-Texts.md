@@ -52,7 +52,7 @@ Texts also support almost all other styling methods that are present in shapes. 
 
 * Font
 * Flat color
-* Color, flat colors, vertical and horizontal gradients are supported. Radials won't work and will fall back to vertical.  Usage is the same as [StyleOptions](https://github.com/inanevin/LinaVG/wiki/4---Styling-Options).
+* Color, flat colors, vertical and horizontal gradients are supported. Radials won't work and will fall back to vertical.  Usage is the same as [StyleOptions](https://github.com/inanevin/LinaVG/wiki/04-Styling-Options).
 * Character spacing.
 * Maximum width, the text will wrap underneath after reaching this.
 * New line spacing on wrapped texts.
