@@ -9,7 +9,6 @@ Almost all drawing functions include two utility parameters outside of styling, 
 All the vertices of the drawn shape, including any outline and AA vertices, will be rotated by this angle in a final pass. The angle should be supplied in degrees, and internally is spanned between `0.0f-360.0f.` So you can supply any number, there are no limits.
 
 ```cpp
-### Rotate Angle
 defaultStyle.m_color    = LinaVG::Utility::HexToVec4(0x06A77D);
 defaultStyle.m_rounding = 0.5f;
 // 45 degrees of angle
