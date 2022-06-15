@@ -9,22 +9,22 @@ LinaVG uses the current display size for Viewport and Scissor operations, so you
 /// <summary>
 /// Set this to your application's display pos X (viewport pos).
 /// </summary>
-unsigned int m_displayPosX = 0;
+unsigned int displayPosX = 0;
 
 /// <summary>
 /// Set this to your application's display pos Y (viewport pos).
 /// </summary>
-unsigned int m_displayPosY = 0;
+unsigned int displayPosY = 0;
 
 /// <summary>
 /// Set this to your application's display width.
 /// </summary>
-unsigned int m_displayWidth = 0;
+unsigned int displayWidth = 0;
 
 /// <summary>
 /// Set this to your application's display height.
 /// </summary>
-unsigned int m_displayHeight = 0;
+unsigned int displayHeight = 0;
 
 ```
 
@@ -35,7 +35,7 @@ Similarly, current frame buffer scale is used to multiply the size of internal s
 /// <summary>
 /// Set this to your application's framebuffer scale, e.g. OS scaling factor for high-dpi screens.
 /// </summary>
-Vec2 m_framebufferScale = Vec2(1.0f, 1.0f);
+Vec2 framebufferScale = Vec2(1.0f, 1.0f);
 
 ```
 
@@ -50,7 +50,7 @@ You can flip the Y UV of the rendered textures by using:
 /// <summary>
 /// Flips the Y coordinate of texture UVs.
 /// </summary>
-bool m_flipTextureUVs = false;
+bool flipTextureUVs = false;
 
 ```
 
@@ -63,12 +63,12 @@ You can toggle anti-aliasing and set AA width by using:
 /// <summary>
 /// Enable-disable anti-aliasing.
 /// </summary>
-bool m_enableAA = true;
+bool enableAA = true;
 
 /// <summary>
 /// Size multiplier for AA vertices.
 /// </summary>
-float m_aaMultiplier = 1.0f;
+float aaMultiplier = 1.0f;
 
 ```
 
@@ -84,7 +84,7 @@ Normally unicode encoding for iterating chars in a given text is disabled. If yo
 /// Also you need to load the glyph ranges using customRanges in LoadFont.
 /// Do not forget to send your text with in utf8-format, e.g. c++11 > u8"my string"
 /// </summary>
-bool m_useUnicodeEncoding = false;
+bool useUnicodeEncoding = false;
 
 ```
 
@@ -98,12 +98,12 @@ LinaVG uses two callback functions (std::function) to pass information about int
 /// <summary>
 /// Set this to your own function to receive error callbacks from LinaVG.
 /// </summary>
-std::function<void(const LINAVG_STRING&)> m_errorCallback;
+std::function<void(const LINAVG_STRING&)> errorCallback;
 
 /// <summary>
 /// Set this to your own function to receive log callbacks from LinaVG.
 /// </summary>
-std::function<void(const LINAVG_STRING&)> m_logCallback;
+std::function<void(const LINAVG_STRING&)> logCallback;
 
 ```
 
@@ -116,7 +116,7 @@ You can use various debug configs to change rendering functionality or get info 
 /// <summary>
 /// For debugging purposes, sets to draw polygon/wireframe mode.
 /// </summary>
-bool m_debugWireframeEnabled = false;
+bool debugWireframeEnabled = false;
 
 ```
 
