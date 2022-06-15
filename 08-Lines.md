@@ -6,7 +6,7 @@ LinaVG offers various API calls to draw different types of lines:
 
 All lines support `drawOrder`, and only single lines support `rotateAngle` parameters. These are explained in the [Drawing section.](https://github.com/inanevin/LinaVG/wiki/07-Drawing)
 
-Lines use the same [Styling Options](https://github.com/inanevin/LinaVG/wiki/04-Styling-Options) as Shapes, so you can easily supply different colors, gradients, outlines and texturing to them. `Rounding` options don't have any effect on the lines themselves, but only on the Line Caps if you choose to have. Also, `m_isFilled` parameter have no effect as well.
+Lines use the same [Styling Options](https://github.com/inanevin/LinaVG/wiki/04-Styling-Options) as Shapes, so you can easily supply different colors, gradients, outlines and texturing to them. `Rounding` options don't have any effect on the lines themselves, but only on the Line Caps if you choose to have. Also, `isFilled` parameter have no effect as well.
 
 ## Line Caps
 
@@ -14,7 +14,7 @@ All lines support line caps, you can have: Left Cap, Right Cap or Both. For Mult
 
 ![image](https://user-images.githubusercontent.com/3519379/173226255-4186af68-49c0-4d51-9187-fc6ada7efc9d.png)
 
-Use the `style.m_rounding` variable to change how round the line cap will be.
+Use the `style.rounding` variable to change how round the line cap will be.
 
 ## Joint Types
 
@@ -36,7 +36,7 @@ Most common joint type, it takes the intersections of the line directions and pu
 
 If the chosen line joint is Miter, LinaVG looks at the angle between the lines to be drawn. If the angle is bigger than a threshold, it falls back to using Bevel joints.
 
-You can use `LinaVG::Config.m_miterLimit` to determine the fallback angle, the default is 150. Decreasing it will make it more likely to fall back to Bevel.
+You can use `LinaVG::Config.miterLimit` to determine the fallback angle, the default is 150. Decreasing it will make it more likely to fall back to Bevel.
 
 ### Joint Type: Bevel
 
@@ -52,7 +52,7 @@ Most beautiful looking joint in my opinion. Similar to Bevel, but this time draw
 
 ![image](https://user-images.githubusercontent.com/3519379/173230904-8df15276-3f03-467d-b751-deb83d5ca15f.png)
 
-Use `style.m_rounding` to determine the smoothness of the connection. If rounding is set to 0.0f, it will fall back to Bevel.
+Use `style.rounding` to determine the smoothness of the connection. If rounding is set to 0.0f, it will fall back to Bevel.
 
 ## Single Line
 
