@@ -8,7 +8,7 @@ You can simply set a boolean to determine whether the shape will be drawn as fil
 
 // Setup style.
 StyleOptions style;
-style.m_isFilled = true;
+style.isFilled = true;
 // DrawSomething(...);
 
 ```
@@ -26,21 +26,21 @@ The m_color variable in StyleOptions is a struct containing a start and an end c
 StyleOptions style;
 
 // Next shape will be drawn as flat-red.
-style.m_color = Vec4(1, 0, 0, 1);
+style.color = Vec4(1, 0, 0, 1);
 // DrawSomething(...);
 
 // Next shape will be drawn as red-to-blue horizontal gradient.
-style.m_color.m_start = Vec4(1, 0, 0, 1);
-style.m_color.m_end   = Vec4(0, 0, 1, 1);
+style.color.start = Vec4(1, 0, 0, 1);
+style.color.end   = Vec4(0, 0, 1, 1);
 // DrawSomething(...);
 
 // Next shape will be drawn as vertical gradient
-style.m_color.m_gradientType = GradientType::Vertical;
+style.color.gradientType = GradientType::Vertical;
 // DrawSomething(...);
 
 // Now radial gradient
-style.m_color.m_gradientType = GradientType::Radial;
-style.m_color.m_radialSize = 1.2f;
+style.color.gradientType = GradientType::Radial;
+style.color.radialSize = 1.2f;
 // DrawSomething(...);
 
 ```
@@ -56,7 +56,7 @@ You can round the corners of all shapes using the rounding option.
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_rounding = 0.3f;
+style.rounding = 0.3f;
 // DrawSomething(...);
 ```
 
@@ -70,11 +70,11 @@ You can also use another variable to only round some of the corners:
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_rounding = 0.3f;
-style.m_onlyRoundTheseCorners.push_back(0);
-style.m_onlyRoundTheseCorners.push_back(3);
+style.rounding = 0.3f;
+style.onlyRoundTheseCorners.push_back(0);
+style.onlyRoundTheseCorners.push_back(3);
 // DrawSomething(...);
-style.m_onlyRoundTheseCorners.clear();
+style.onlyRoundTheseCorners.clear();
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173206398-3e940697-d1b0-47de-9ab1-0a0bb6c38530.png)
@@ -89,7 +89,7 @@ You can define the edge thickness of the shapes by using the thickness variable.
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_thickness = 3.0f;
+style.thickness = 3.0f;
 // DrawSomething(...);
 ```
 
@@ -100,8 +100,8 @@ Similar to the `m_color` variable, thickness is also a struct where you can use 
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_thickness.m_start = 3.0f;
-style.m_thickness.m_end = 12.0f;
+style.thickness.m_start = 3.0f;
+style.thickness.m_end = 12.0f;
 // DrawSomething(...);
 ```
 
@@ -114,9 +114,9 @@ You can apply textures to your shapes and lines. The only thing you have to do i
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_textureHandle = ExampleApp::Get()->GetCheckeredTexture();
-style.m_textureUVOffset = Vec2(0.0f, 0.0f);
-style.m_textureUVTiling = Vec2(2.0f, 2.0f);
+style.extureHandle = ExampleApp::Get()->GetCheckeredTexture();
+style.textureUVOffset = Vec2(0.0f, 0.0f);
+style.textureUVTiling = Vec2(2.0f, 2.0f);
 // DrawSomething(...);
 ```
 
@@ -133,8 +133,8 @@ In order to draw outlines, you need to set an outline thickness greater than 0.0
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_outlineOptions.m_thickness = 2.0f;
-style.m_outlineOptions.m_color = Vec4(0,0,0,1);
+style.outlineOptions.m_thickness = 2.0f;
+style.outlineOptions.m_color = Vec4(0,0,0,1);
 // DrawSomething(...)
 ```
 
@@ -145,19 +145,19 @@ Outline options have pretty much the same styling options explained above. With 
 ```cpp
 // Setup style.
 StyleOptions style;
-style.m_outlineOptions.m_thickness       = 2.0f;
-style.m_outlineOptions.m_drawDirection = OutlineDrawDirection::Inwards;
+style.outlineOptions.m_thickness       = 2.0f;
+style.outlineOptions.m_drawDirection = OutlineDrawDirection::Inwards;
 // DrawSomething(...)
 
 // Same options as style.m_color
-style.m_outlineOptions.m_color.m_start   = Vec4(1, 0, 0, 1);
-style.m_outlineOptions.m_color.m_end     = Vec4(0, 0, 1, 1);
+style.outlineOptions.m_color.m_start   = Vec4(1, 0, 0, 1);
+style.outlineOptions.m_color.m_end     = Vec4(0, 0, 1, 1);
 // DrawSomething(...)
 
 // Same options as style.m_textureXXX
-style.m_outlineOptions.m_textureHandle   = ExampleApp::Get()->GetCheckeredTexture();
-style.m_outlineOptions.m_textureUVOffset = Vec2(0.0f, 0.0f);
-style.m_outlineOptions.m_textureUVTiling = Vec2(1.0f, 1.0f);
+style.outlineOptions.m_textureHandle   = ExampleApp::Get()->GetCheckeredTexture();
+style.outlineOptions.m_textureUVOffset = Vec2(0.0f, 0.0f);
+style.outlineOptions.m_textureUVTiling = Vec2(1.0f, 1.0f);
 // DrawSomething(...)
 ```
 
