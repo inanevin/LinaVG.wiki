@@ -22,7 +22,7 @@ while (m_applicationRunning)
 
     // Setup style, give a gradient color from red to blue.
     StyleOptions style;
-    style.isFilled      = true;
+    style.isFilled    = true;
     style.color.start = Vec4(1, 0, 0, 1);
     style.color.end   = Vec4(0, 0, 1, 1);
 
