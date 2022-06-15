@@ -120,7 +120,7 @@ bool debugWireframeEnabled = false;
 
 ```
 
-Look for variables starting with "m_debug..."
+Look for variables starting with `debug`.
 
 ## Standard Library Functionality
 
