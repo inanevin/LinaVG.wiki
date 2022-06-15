@@ -30,7 +30,7 @@ GlyphEncoding customRanges2[] = {0x015F, 0x00E7F};
 someOtherFont                 = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", false, 28, customRanges2, 2);
 ```
 
-Additional glyphs are usually used to render non-ASCII unicode characters. Remember to enable unicode support for text drawing functionality by setting `Config.m_useUnicodeEncoding` to true. Also, remember to send your strings in utf-8 encoding:
+Additional glyphs are usually used to render non-ASCII unicode characters. Remember to enable unicode support for text drawing functionality by setting `Config.useUnicodeEncoding` to true. Also, remember to send your strings in utf-8 encoding:
 
 ```cpp
 LinaVG::DrawTextNormal(u8"My test string", ....);
@@ -59,23 +59,23 @@ Texts also support almost all other styling methods that are present in shapes. 
 * Drop shadow options such as color and offset.
 * Text alignment
 
-One thing you gotta keep in mind is setting the target font to use. If your application uses a single font, you can omit this. If you don't set the m_font property in TextOptions, it will always use the latest loaded font. 
+One thing you gotta keep in mind is setting the target font to use. If your application uses a single font, you can omit this. If you don't set the `font` property in TextOptions, it will always use the latest loaded font. 
 
 If you set a font handle, you have to make sure that that font was loaded as non-SDF (LoadFont -> loadAsSDF = false), otherwise the system will complain and won't draw.
 
 ```cpp
 TextOptions textOpts;
-textOpts.m_font = m_textDemoFont;
-LinaVG::DrawTextNormal("This is a normal text.", startPos, textOpts, m_rotateAngle, 1);
+textOpts.font = textDemoFont;
+LinaVG::DrawTextNormal("This is a normal text.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
-textOpts.m_dropShadowOffset = Vec2(2, 2);
-LinaVG::DrawTextNormal("Drop shadow.", startPos, textOpts, m_rotateAngle, 1);
+textOpts.dropShadowOffset = Vec2(2, 2);
+LinaVG::DrawTextNormal("Drop shadow.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
-textOpts.m_color.m_start = Vec4(1, 0, 0, 1);
-textOpts.m_color.m_start = Vec4(0, 0, 1, 1);
-LinaVG::DrawTextNormal("Gradient color.", startPos, textOpts, m_rotateAngle, 1);
+textOpts.color.start = Vec4(1, 0, 0, 1);
+textOpts.color.start = Vec4(0, 0, 1, 1);
+LinaVG::DrawTextNormal("Gradient color.", startPos, textOpts, rotateAngle, 1);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173235326-eeb6430d-3725-4a8e-8bf0-632ce0928ded.png)
@@ -86,28 +86,28 @@ And here are examples of wrapped texts with different alignments:
 ```cpp
 startPos.x = screenSize.x * 0.05f;
 startPos.y += 50;
-textOpts.m_wrapWidth       = 100;
-textOpts.m_dropShadowColor = Vec4(1, 0, 0, 1);
-textOpts.m_color           = Vec4(1, 1, 1, 1);
-LinaVG::DrawTextNormal("This is a wrapped text with a colored drop shadow.", startPos, textOpts, m_rotateAngle, 1);
+textOpts.wrapWidth       = 100;
+textOpts.dropShadowColor = Vec4(1, 0, 0, 1);
+textOpts.color           = Vec4(1, 1, 1, 1);
+LinaVG::DrawTextNormal("This is a wrapped text with a colored drop shadow.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
-textOpts.m_wrapWidth            = 100;
-textOpts.m_alignment            = TextAlignment::Center;
-textOpts.m_dropShadowOffset     = Vec2(0.0f, 0.0f);
-textOpts.m_color.m_start        = Vec4(0.6f, 0.6f, 0.6f, 1);
-textOpts.m_color.m_end          = Vec4(1, 1, 1, 1);
-textOpts.m_color.m_gradientType = GradientType::Vertical;
-const Vec2 size                 = LinaVG::CalculateTextSize("Center alignment and vertical gradient.", textOpts);
+textOpts.wrapWidth            = 100;
+textOpts.alignment            = TextAlignment::Center;
+textOpts.dropShadowOffset     = Vec2(0.0f, 0.0f);
+textOpts.color.start          = Vec4(0.6f, 0.6f, 0.6f, 1);
+textOpts.color.end            = Vec4(1, 1, 1, 1);
+textOpts.color.gradientType   = GradientType::Vertical;
+const Vec2 size               = LinaVG::CalculateTextSize("Center alignment and vertical gradient.", textOpts);
 startPos.x += size.x / 2.0f;
-LinaVG::DrawTextNormal("Center alignment and vertical gradient.", startPos, textOpts, m_rotateAngle, 1);
+LinaVG::DrawTextNormal("Center alignment and vertical gradient.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
-textOpts.m_color     = Vec4(0.8f, 0.1f, 0.1f, 1.0f);
-textOpts.m_alignment = TextAlignment::Right;
+textOpts.color       = Vec4(0.8f, 0.1f, 0.1f, 1.0f);
+textOpts.alignment   = TextAlignment::Right;
 const Vec2 size2     = LinaVG::CalculateTextSize("Same, but it's right alignment", textOpts);
 startPos.x += size.x;
-LinaVG::DrawTextNormal("Same, but it's right alignment", startPos, textOpts, m_rotateAngle, 1);
+LinaVG::DrawTextNormal("Same, but it's right alignment", startPos, textOpts, rotateAngle, 1);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173235413-5514365b-3b34-4daf-98d0-aa3c1d384aac.png)
@@ -119,7 +119,7 @@ SDF texts stand for signed-distance-field text rendering. It's an alternative to
 In regards to LinaVG, rendering SDF texts is pretty similar to normal texts. Only thing you have to do is to make sure you load your font as SDF:
 
 ```cpp
-m_titleFont = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", true, 65);
+titleFont = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", true, 65);
 ```
 
 Then, instead of TextOptions, you need to use `SDFTextOptions`, which is a subclass of TextOptions. So it includes all the functionality mentioned above such as colors, gradients, drop shadows, character & line spacing, alignment and wrapping. Additionally, it offers thickness, softness and outline parameters. You also need to use the DrawTextSDF function this time.
@@ -129,74 +129,74 @@ startPos.y += 90;
 startPos.x                       = screenSize.x * 0.05f;
 const float    beforeSDFStartPos = startPos.y;
 SDFTextOptions sdfOpts;
-sdfOpts.m_font         = m_textDemoSDFFont;
-sdfOpts.m_sdfThickness = 0.55f;
-LinaVG::DrawTextSDF("An SDF text.", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.font         = textDemoSDFFont;
+sdfOpts.sdfThickness = 0.55f;
+LinaVG::DrawTextSDF("An SDF text.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
-sdfOpts.m_sdfThickness  = 0.6f;
-sdfOpts.m_color.m_start = Vec4(1, 0, 0, 1);
-sdfOpts.m_color.m_end   = Vec4(0, 0, 1, 1);
-LinaVG::DrawTextSDF("Thicker SDF text", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.sdfThickness  = 0.6f;
+sdfOpts.color.start   = Vec4(1, 0, 0, 1);
+sdfOpts.color.end     = Vec4(0, 0, 1, 1);
+LinaVG::DrawTextSDF("Thicker SDF text", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
-sdfOpts.m_sdfThickness = 0.7f;
-sdfOpts.m_sdfSoftness  = 2.0f;
-sdfOpts.m_color        = Vec4(0.1f, 0.8f, 0.1f, 1.0f);
-LinaVG::DrawTextSDF("Smoother text", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.sdfThickness = 0.7f;
+sdfOpts.sdfSoftness  = 2.0f;
+sdfOpts.color        = Vec4(0.1f, 0.8f, 0.1f, 1.0f);
+LinaVG::DrawTextSDF("Smoother text", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
-sdfOpts.m_color               = Vec4(1, 1, 1, 1);
-sdfOpts.m_sdfThickness        = 0.6f;
-sdfOpts.m_sdfSoftness         = 0.5f;
-sdfOpts.m_sdfOutlineThickness = 0.1f;
-sdfOpts.m_sdfOutlineColor     = Vec4(0, 0, 0, 1);
-LinaVG::DrawTextSDF("Outlined SDF text", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.color               = Vec4(1, 1, 1, 1);
+sdfOpts.sdfThickness        = 0.6f;
+sdfOpts.sdfSoftness         = 0.5f;
+sdfOpts.sdfOutlineThickness = 0.1f;
+sdfOpts.sdfOutlineColor     = Vec4(0, 0, 0, 1);
+LinaVG::DrawTextSDF("Outlined SDF text", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
-sdfOpts.m_sdfThickness        = 0.8f;
-sdfOpts.m_sdfSoftness         = 0.5f;
-sdfOpts.m_sdfOutlineThickness = 0.3f;
-sdfOpts.m_sdfOutlineColor     = Vec4(0, 0, 0, 1);
-LinaVG::DrawTextSDF("Thicker outline.", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.sdfThickness        = 0.8f;
+sdfOpts.sdfSoftness         = 0.5f;
+sdfOpts.sdfOutlineThickness = 0.3f;
+sdfOpts.sdfOutlineColor     = Vec4(0, 0, 0, 1);
+LinaVG::DrawTextSDF("Thicker outline.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
-sdfOpts.m_sdfDropShadowThickness = 0.6f;
-sdfOpts.m_dropShadowOffset       = Vec2(5, 5);
-sdfOpts.m_sdfOutlineThickness    = 0.0f;
-sdfOpts.m_sdfThickness           = 0.6f;
-LinaVG::DrawTextSDF("Drop shadow.", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.sdfDropShadowThickness = 0.6f;
+sdfOpts.dropShadowOffset       = Vec2(5, 5);
+sdfOpts.sdfOutlineThickness    = 0.0f;
+sdfOpts.sdfThickness           = 0.6f;
+LinaVG::DrawTextSDF("Drop shadow.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y = beforeSDFStartPos;
 startPos.x += 550;
-sdfOpts.m_sdfDropShadowThickness = 0.0f;
-sdfOpts.m_sdfOutlineThickness    = 0.0f;
-sdfOpts.m_sdfThickness           = 0.6f;
-sdfOpts.m_wrapWidth              = 150;
-sdfOpts.m_alignment              = TextAlignment::Right;
-LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.sdfDropShadowThickness = 0.0f;
+sdfOpts.sdfOutlineThickness    = 0.0f;
+sdfOpts.sdfThickness           = 0.6f;
+sdfOpts.wrapWidth              = 150;
+sdfOpts.alignment              = TextAlignment::Right;
+LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y = beforeSDFStartPos;
 startPos.x += 300;
-sdfOpts.m_wrapWidth      = 150;
-sdfOpts.m_alignment      = TextAlignment::Right;
-sdfOpts.m_newLineSpacing = 15;
-LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.wrapWidth      = 150;
+sdfOpts.alignment      = TextAlignment::Right;
+sdfOpts.newLineSpacing = 15;
+LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
 
-sdfOpts.m_sdfThickness           = 0.6f;
-sdfOpts.m_wrapWidth              = 150;
-sdfOpts.m_alignment              = TextAlignment::Right;
-LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.sdfThickness           = 0.6f;
+sdfOpts.wrapWidth              = 150;
+sdfOpts.alignment              = TextAlignment::Right;
+LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y = beforeSDFStartPos;
 startPos.x += 300;
-sdfOpts.m_wrapWidth      = 150;
-sdfOpts.m_alignment      = TextAlignment::Right;
-sdfOpts.m_newLineSpacing = 15;
-LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, m_rotateAngle, 1);
+sdfOpts.wrapWidth      = 150;
+sdfOpts.alignment      = TextAlignment::Right;
+sdfOpts.newLineSpacing = 15;
+LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
 ```
 ![image](https://user-images.githubusercontent.com/3519379/173236531-e559dc1a-430c-4212-ab21-3b37a9862bf4.png)
 
-As you can see, you can play with the m_sdfXXX parameters to customize the thickness and softness of the SDF texts. A thickness value of 0.5 will draw the text very similary to a non-SDF text. Depending on the font, below 0.5f might make it invisible, and 1.0f might make it a full-quad. Softness determines the blur of the text, and is rather kept small, such as around 0.2f and 0.4f.
+As you can see, you can play with the `sdfXXX` parameters to customize the thickness and softness of the SDF texts. A thickness value of 0.5 will draw the text very similary to a non-SDF text. Depending on the font, below 0.5f might make it invisible, and 1.0f might make it a full-quad. Softness determines the blur of the text, and is rather kept small, such as around 0.2f and 0.4f.
 
-One non-intuitive thing about SDF texts is drop shadows. You would still use the drop shadow parameters given in the parent class TextOptions, however SDF texts have an additional parameter, called `m_sdfDropShadowThickness`, which acts as the `m_sdfThickness` parameter but for the drop-shadow text.
+One non-intuitive thing about SDF texts is drop shadows. You would still use the drop shadow parameters given in the parent class TextOptions, however SDF texts have an additional parameter, called `sdfDropShadowThickness`, which acts as the `sdfThickness` parameter but for the drop-shadow text.
