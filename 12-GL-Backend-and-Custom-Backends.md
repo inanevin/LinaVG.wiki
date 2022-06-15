@@ -1,6 +1,33 @@
-Normally, the distributed LinaVG binaries are built with `LINAVG_BACKEND_GL` definition enabled. Meaning that the system will use OpenGL functionality to draw. If you are not using OpenGL, you have to define your own backend (at least at the moment of writing this document) and re-compile LinaVG libraries. 
+Normally, the distributed LinaVG binaries are built with `LINAVG_BACKEND_GL` definition enabled. Meaning that the system will use OpenGL functionality to draw. The default OpenGL backend modifies certaint GL states before rendering, then restores them to the previous state. So ideally it shouldn't affect your application. Please note that LinaVG does not clear any buffer, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame().
 
-If you are using CMake & need to re-compile binaries, you first need to disable LINAVG_GL_BACKEND compile option. If you are compiling LinaVG along with your source code, you can skip this step, and make sure `LINAVG_BACKEND_GL` is undefined in Core/Backend.hpp
+Below are the modified OpenGL states, which are restored back after drawing:
+
+```cpp
+glDepthMask(GL_FALSE);
+glEnable(GL_BLEND);
+glBlendEquation(GL_FUNC_ADD);
+glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+glDisable(GL_CULL_FACE);
+glDisable(GL_DEPTH_TEST);
+glDisable(GL_STENCIL_TEST);
+glEnable(GL_SCISSOR_TEST);
+```
+
+This also allows you to draw the LinaVG on to a separate frame buffer if your application desires. It is also very important to note that even though OpenGL backend restores GL states, it doesn't restore VAO or currently bound GL_TEXTURE_2D, specifically, here are the commands after ending a frame:
+
+```cpp
+glActiveTexture(GL_TEXTURE0);
+glBindTexture(GL_TEXTURE_2D, 0);
+glBindBuffer(GL_ARRAY_BUFFER, 0);
+glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+glBindVertexArray(0);
+```
+
+So as any other rendering loop will do, make sure you have proper binding/unbinding of your shaders/textures/buffers so that the next frame will correctly draw your own application alongside LinaVG.
+
+# Custom Backends
+
+If you are not using OpenGL, you have to define your own backend (at least at the moment of writing this document) and re-compile LinaVG libraries. If you are using CMake & need to re-compile binaries, you first need to disable LINAVG_GL_BACKEND compile option. If you are compiling LinaVG along with your source code, you can skip this step, and make sure `LINAVG_BACKEND_GL` is undefined in Core/Backend.hpp
 
 ```cpp
 #undef LINAVG_BACKEND_GL
@@ -131,20 +158,4 @@ Sets the current texture handle active on Texture_2D slot.
 
 Assumes that a font texture was just created and bound, buffers custom data into this texture by width & height, as well as offsetX and offsetY. Used to buffer individual character glyphs into a font atlas.
 
-## Modified GL States
-
-The default GL backend modifies some OpenGL states and restores them back after drawing is done, so ideally it shouldn't affect your application. Please note that LinaVG does not clear any buffer, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame().
-
-Below are the modified OpenGL states:
-
-```cpp
-glDepthMask(GL_FALSE);
-glEnable(GL_BLEND);
-glBlendEquation(GL_FUNC_ADD);
-glBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-glDisable(GL_CULL_FACE);
-glDisable(GL_DEPTH_TEST);
-glDisable(GL_STENCIL_TEST);
-glEnable(GL_SCISSOR_TEST);
-```
 
