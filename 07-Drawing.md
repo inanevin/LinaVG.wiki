@@ -9,8 +9,8 @@ Almost all drawing functions include two utility parameters outside of styling, 
 All the vertices of the drawn shape, including any outline and AA vertices, will be rotated by this angle in a final pass. The angle should be supplied in degrees, and internally is spanned between `0.0f-360.0f.` So you can supply any number, there are no limits.
 
 ```cpp
-defaultStyle.m_color    = LinaVG::Utility::HexToVec4(0x06A77D);
-defaultStyle.m_rounding = 0.5f;
+defaultStyle.color    = LinaVG::Utility::HexToVec4(0x06A77D);
+defaultStyle.rounding = 0.5f;
 // 45 degrees of angle
 LinaVG::DrawRect(startPos, Vec2(startPos.x + 150, startPos.y + 150), defaultStyle, 45.0f, 1);
 ```
@@ -68,7 +68,7 @@ points.push_back(startPos);
 points.push_back(Vec2(startPos.x + 150, startPos.y));
 points.push_back(Vec2(startPos.x + 100, startPos.y + 150));
 points.push_back(Vec2(startPos.x - 50, startPos.y + 150));
-LinaVG::DrawConvex(&points[0], 4, defaultStyle, m_rotateAngle, 2);
+LinaVG::DrawConvex(&points[0], 4, defaultStyle, rotateAngle, 2);
 points.clear();
 ```
 ![image](https://user-images.githubusercontent.com/3519379/173224994-cfdab5a8-2c12-42c2-a612-baf3344b622a.png)
@@ -92,13 +92,13 @@ Similar to NGons, DrawCircle function accept a center and a radius. In addition,
 The `startAngle` and `endAngle` parameters define whether it's a full circle or semi, or an arc. They need to be supplied in degrees, and the assumption is that it's always processed in an clock-wise order. Passing 0.0f and 360.0f respectively will make it a full circle. 
 
 ```cpp
-LinaVG::DrawCircle(Vec2(startPos.x + 75, startPos.y + 75), 75, defaultStyle, 36, m_rotateAngle, 0.0f, 245.0f, 1);
+LinaVG::DrawCircle(Vec2(startPos.x + 75, startPos.y + 75), 75, defaultStyle, 36, rotateAngle, 0.0f, 245.0f, 1);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173225204-6406860d-2111-4a9b-9791-4a7c1c999ad3.png)
 
 ```cpp
-LinaVG::DrawCircle(Vec2(startPos.x + 75, startPos.y + 75), 75, defaultStyle, 36, m_rotateAngle, 300.0f, 330.0f, 2);
+LinaVG::DrawCircle(Vec2(startPos.x + 75, startPos.y + 75), 75, defaultStyle, 36, rotateAngle, 300.0f, 330.0f, 2);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173225248-d4aeac8c-e725-40ad-abc4-dcef0984eacc.png)
