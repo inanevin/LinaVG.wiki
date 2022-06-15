@@ -9,10 +9,10 @@ This logic applies in per-draw-order basis. So, if you draw two rectangles inter
 
 ```cpp
 StyleOptions opts;
-opts.m_isFilled =true;
-opts.m_color = Vec4(1,0,0,1);
+opts.isFilled =true;
+opts.color = Vec4(1,0,0,1);
 LinaVG::DrawRect(Vec2(300, 300), Vec2(500, 500), opts);
-opts.m_color = Vec4(0,0,1,1);
+opts.color = Vec4(0,0,1,1);
 LinaVG::DrawRect(Vec2(400, 300), Vec2(600, 500), opts);
 ```
 
@@ -24,10 +24,10 @@ We can fix this by setting a manual draw order:
 
 ```cpp
 StyleOptions opts;
-opts.m_isFilled =true;
-opts.m_color = Vec4(1,0,0,1);
+opts.isFilled =true;
+opts.color = Vec4(1,0,0,1);
 LinaVG::DrawRect(Vec2(300, 300), Vec2(500, 500), opts, 0.0f, 0);
-opts.m_color = Vec4(0,0,1,1);
+opts.color = Vec4(0,0,1,1);
 LinaVG::DrawRect(Vec2(400, 300), Vec2(600, 500), opts, 0.0f, 1);
 ```
 
