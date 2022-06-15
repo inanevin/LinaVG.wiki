@@ -19,7 +19,7 @@ Applies to all shapes.
 
 ## Colors
 
-The m_color variable in StyleOptions is a struct containing a start and an end color, along with gradient parameters. You can also assign a single Vec4 to it for flat shading.
+The `color` variable in StyleOptions is a struct containing a start and an end color, along with gradient parameters. You can also assign a single Vec4 to it for flat shading.
 
 ```cpp
 // Setup style.
@@ -95,13 +95,13 @@ style.thickness = 3.0f;
 
 ![image](https://user-images.githubusercontent.com/3519379/173206532-24d71970-9476-4295-b863-93a7b31e05af.png)
 
-Similar to the `m_color` variable, thickness is also a struct where you can use `m_start` & `m_end` variables to define variable thickness. This only applies to lines.
+Similar to the `color` variable, thickness is also a struct where you can use `start` & `end` variables to define variable thickness. This only applies to lines.
 
 ```cpp
 // Setup style.
 StyleOptions style;
-style.thickness.m_start = 3.0f;
-style.thickness.m_end = 12.0f;
+style.thickness.start = 3.0f;
+style.thickness.end = 12.0f;
 // DrawSomething(...);
 ```
 
@@ -133,31 +133,31 @@ In order to draw outlines, you need to set an outline thickness greater than 0.0
 ```cpp
 // Setup style.
 StyleOptions style;
-style.outlineOptions.m_thickness = 2.0f;
-style.outlineOptions.m_color = Vec4(0,0,0,1);
+style.outlineOptions.thickness = 2.0f;
+style.outlineOptions.color = Vec4(0,0,0,1);
 // DrawSomething(...)
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173206785-37436a34-51ce-4e61-a689-4e8c31b030c9.png)
 
-Outline options have pretty much the same styling options explained above. With an additional option called `m_drawDirection`, which defines whether to draw inner or outer outlines for non-filled shapes. Have no effect on filled shapes.
+Outline options have pretty much the same styling options explained above. With an additional option called `drawDirection`, which defines whether to draw inner or outer outlines for non-filled shapes. Have no effect on filled shapes.
 
 ```cpp
 // Setup style.
 StyleOptions style;
-style.outlineOptions.m_thickness       = 2.0f;
-style.outlineOptions.m_drawDirection = OutlineDrawDirection::Inwards;
+style.outlineOptions.thickness       = 2.0f;
+style.outlineOptions.drawDirection = OutlineDrawDirection::Inwards;
 // DrawSomething(...)
 
-// Same options as style.m_color
-style.outlineOptions.m_color.m_start   = Vec4(1, 0, 0, 1);
-style.outlineOptions.m_color.m_end     = Vec4(0, 0, 1, 1);
+// Same options as style.color
+style.outlineOptions.color.start   = Vec4(1, 0, 0, 1);
+style.outlineOptions.color.end     = Vec4(0, 0, 1, 1);
 // DrawSomething(...)
 
-// Same options as style.m_textureXXX
-style.outlineOptions.m_textureHandle   = ExampleApp::Get()->GetCheckeredTexture();
-style.outlineOptions.m_textureUVOffset = Vec2(0.0f, 0.0f);
-style.outlineOptions.m_textureUVTiling = Vec2(1.0f, 1.0f);
+// Same options as style.textureXXX
+style.outlineOptions.textureHandle   = ExampleApp::Get()->GetCheckeredTexture();
+style.outlineOptions.textureUVOffset = Vec2(0.0f, 0.0f);
+style.outlineOptions.textureUVTiling = Vec2(1.0f, 1.0f);
 // DrawSomething(...)
 ```
 
