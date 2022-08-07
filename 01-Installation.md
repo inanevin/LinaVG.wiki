@@ -21,7 +21,7 @@ target_link_libraries(${PROJECT_NAME}
 )
 ```
 
-The correct pre-built binaries for FreeType and Glad are distributed alongside LinaVG binaries in releases. If you wish to manually build FreeType and Glad, used source versions for them are available in [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/linavg)
+The correct pre-built binaries for FreeType and Glad are distributed alongside LinaVG binaries in releases. If you wish to manually build FreeType and Glad, used source versions for them are available in [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/dev_linavg)
 
 If you are compiling LinaVG along with your own application, you need to define:
 
