@@ -21,8 +21,14 @@ target_link_libraries(${PROJECT_NAME}
 )
 ```
 
-The correct pre-built binaries for FreeType and Glad are distributed alongside LinaVG binaries in releases. If you'd like to compile LinaVG along with your own source code, you still need to link your application against FreeType and Glad. You can grab the pre-built binaries for FreeType and Glad, then include the src & include directories of LinaVG within your own build system & compile it along with your application. If you wish to manually build FreeType and Glad, used source versions for them are available in [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/linavg)
+The correct pre-built binaries for FreeType and Glad are distributed alongside LinaVG binaries in releases. If you wish to manually build FreeType and Glad, used source versions for them are available in [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/linavg)
 
+If you are compiling LinaVG along with your own application, you need to define:
+
+- `LINAVG_TEXT_SUPPORT` if you want to use Text Rendering. Doing this will force you to link your application against FreeType.
+- `LINAVG_BACKEND_GL` if you want to use the GL Backend. Doing this will force you to either link your application against Glad or have Glad include directory available in your project.
+
+You can define these macros before including LinaVG, but it's recommended to add them as compile options globally/project-wide.
 
 # Running Examples
 
