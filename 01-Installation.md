@@ -58,3 +58,4 @@ Building with CMake also downloads the necessary dependency binaries (FreeType a
 
 * LINAVG_BUILD_EXAMPLES - ON by default
 * LINAVG_BACKEND_GL - ON by default
+* LINAVG_TEXT_SUPPORT - ON by default
