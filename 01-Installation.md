@@ -3,8 +3,8 @@ You can use LinaVG by either statically linking against LinaVG library or compil
 
 In order to use LinaVG in your application, you need to:
 
-* Link against FreeType.
-* Link against Glad.
+* Link against FreeType. (If you are using a LinaVG binary built with LINAVG_TEXT_SUPPORT option)
+* Link against Glad. (If you are using a LinaVG binary built with LINAVG_BACKEND_GL option)
 * Link against LinaVG.
 (also of course include their include directories)
 
