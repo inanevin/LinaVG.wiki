@@ -1,4 +1,4 @@
-Normally, the distributed LinaVG binaries are built with `LINAVG_BACKEND_GL` definition enabled. Meaning that the system will use OpenGL functionality to draw. The default OpenGL backend modifies certaint GL states before rendering, then restores them to the previous state. So ideally it shouldn't affect your application. Please note that LinaVG does not clear any buffer, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame().
+Normally, the distributed LinaVG binaries are built with `LINAVG_BACKEND_GL` definition enabled. Meaning that the system will use OpenGL functionality to draw. The default OpenGL backend modifies certain GL states before rendering, then restores them to the previous state. So ideally it shouldn't affect your application. Please note that LinaVG does not clear any buffer, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame().
 
 Below are the modified OpenGL states, which are restored back after drawing:
 
@@ -27,76 +27,34 @@ So as any other rendering loop will do, make sure you have proper binding/unbind
 
 # Custom Backends
 
-If you are not using OpenGL, you have to define your own backend (at least at the moment of writing this document) and re-compile LinaVG libraries. If you are using CMake & need to re-compile binaries, you first need to disable LINAVG_GL_BACKEND compile option. If you are compiling LinaVG along with your source code, you can skip this step, and make sure `LINAVG_BACKEND_GL` is undefined in Core/Backend.hpp
+If you are not using OpenGL, you have to define your own backend (at least at the moment of writing this document). Before doing this, you need to make sure LinaVG does not try to use it's own OpenGL backend.
+
+### If you are linking against LinaVG
+
+Generate LinaVG project files by setting the CMake option `LINAVG_BACKEND_GL` to OFF. This will make sure LinaVG is compiled without any OpenGL functionality. Open the project, re-compile & get your static binaries. Now you are ready to define your custom backend in your own project.
+
+### If you are compiling LinaVG along with your source code
+
+Make sure `LINAVG_BACKEND_GL` is undefined in Core/Backend.hpp
 
 ```cpp
 #undef LINAVG_BACKEND_GL
 ```
 
-Then create new header & source files for your own backend implementation, and include that instead of GL backend in Core/Backend.hpp
+After you get everything compiling successfully without any OpenGL functionality, check out the base backend class in include/Backends/BaseBackend.hpp. You need to create a backend class deriving from BaseBackend, implementing all pure virtuals. When your custom backend is ready, simply use:
 
 ```cpp
-#pragma once
-
-#ifndef LinaVGBackend_HPP
-#define LinaVGBackend_HPP
-
-// Headers here.
-#include "Common.hpp"
-
-// Just making sure LINAVG_BACKEND_GL is undefined.
-#undef LINAVG_BACKEND_GL
-
-#ifdef LINAVG_BACKEND_GL
-#include "Backends/GL/GLBackend.hpp"
-#else
-#include "MyOwnBackendHeader.hpp" // Here's your own backend.
-#endif
-
-// The rest is the same
-namespace LinaVG::Internal
-{
-    class ShaderData
-    {
-    public:
-        BackendHandle                            m_handle = 0;
-        LINAVG_MAP<LINAVG_STRING, BackendHandle> m_uniformMap;
-    };
-
-    /// <summary>
-    /// Rendering data for various backends. If you are implementing your own backend, you can use this, or choose to create your own structs.
-    /// This is only used within the backend.
-    /// </summary>
-    struct BackendData
-    {
-        BackendHandle m_vbo = 0;
-        BackendHandle m_vao = 0;
-        BackendHandle m_ebo = 0;
-        ShaderData    m_defaultShaderData;
-        ShaderData    m_gradientShaderData;
-        ShaderData    m_texturedShaderData;
-        ShaderData    m_sdfTextShaderData;
-        ShaderData    m_simpleTextShaderData;
-        float         m_proj[4][4]                = {0};
-        char*         m_defaultVtxShader          = nullptr;
-        char*         m_defaultFragShader         = nullptr;
-        char*         m_roundedGradientFragShader = nullptr;
-        char*         m_texturedFragShader        = nullptr;
-        char*         m_sdfTextFragShader         = nullptr;
-        char*         m_simpleTextFragShader      = nullptr;
-        bool          m_skipDraw                  = false;
-    };
-
-    extern LINAVG_API BackendData g_backendData;
-
-} // namespace LinaVG::Internal
-
+LinaVG::Backend::BaseBackend::SetBackend(myBackend);
 ```
+
+method to set your target backend class, BEFORE `LinaVG::Initialize` call.
+
+## More about the backend functions
 
 Your own backend needs to implement the same functions as the example OpenGL backend.
 
 ```cpp
-// Public API, if you want to implement your own backend, it needs to define these exact signatures.
+// Public API, if you want to implement your own backend
 bool          Initialize();
 void          Terminate();
 void          StartFrame();
