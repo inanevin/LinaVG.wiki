@@ -63,7 +63,7 @@ If you are using the binaries from Github, they have Text Support ON by default.
 #include <LinaVG/LinaVG.hpp>
 ```
 
-Make sure you define this each time you import LinaVG.hpp.
+Make sure you define this each time you import LinaVG.hpp. If you are using a version of library without text support, do not define this, as the compiled source files won't have definitions for text functions.
 
 ## Additional CMake configurations:
 
