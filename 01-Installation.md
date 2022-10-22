@@ -54,6 +54,17 @@ cmake --build . --target ALL_BUILD
 
 Building with CMake also downloads the necessary dependency binaries (FreeType and Glad for LinaVG, GLFW for the example application). If you choose to build the examples via another method, make sure to get the dependencies from [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/linavg)
 
+## Including LinaVG
+
+If you are using the binaries from Github, they have Text Support ON by default. But you still have to define this before including LinaVG in your application if you wish to use Text/Font functionalities.
+
+```
+#define LINAVG_TEXT_SUPPORT
+#include <LinaVG/LinaVG.hpp>
+```
+
+Make sure you define this each time you import LinaVG.hpp.
+
 ## Additional CMake configurations:
 
 * LINAVG_BUILD_EXAMPLES - ON by default
