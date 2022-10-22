@@ -1,6 +1,12 @@
 
 You can use LinaVG by either statically linking against LinaVG library or compiling it along with your source code. Please refer to [Releases](https://github.com/inanevin/LinaVG/releases/) for both the source code and pre-built binaries. LinaVG depends on FreeType for font loading and Glad for OpenGL function pointers when OpenGL backend is enabled. 
 
+On Github, 3 packages are provided:
+
+- LinaVG static pre-built binaries with GL Backend enabled.
+- LinaVG static pre-build binaries with no backend. This means you have to implement your own custom GUI Backend for drawing. Check out [Custom Backens](https://github.com/inanevin/LinaVG/wiki/12-GL-Backend-and-Custom-Backends).
+- Source code for compiling & building on your own, or directly including into your own application.
+
 In order to use LinaVG in your application, you need to:
 
 * Link against FreeType. (If you are using a LinaVG binary built with LINAVG_TEXT_SUPPORT option)
@@ -28,7 +34,14 @@ If you are compiling LinaVG along with your own application, you need to define:
 - `LINAVG_TEXT_SUPPORT` if you want to use Text Rendering. Doing this will force you to link your application against FreeType.
 - `LINAVG_BACKEND_GL` if you want to use the GL Backend. Doing this will force you to either link your application against Glad or have Glad include directory available in your project.
 
+
 You can define these macros before including LinaVG, but it's recommended to add them as compile options globally/project-wide.
+If you manually define them, make sure you define them everywhere you include LinaVG.
+
+```
+#define LINAVG_TEXT_SUPPORT
+#include <LinaVG/LinaVG.hpp>
+```
 
 # Running Examples
 
@@ -54,16 +67,6 @@ cmake --build . --target ALL_BUILD
 
 Building with CMake also downloads the necessary dependency binaries (FreeType and Glad for LinaVG, GLFW for the example application). If you choose to build the examples via another method, make sure to get the dependencies from [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/linavg)
 
-## Including LinaVG
-
-If you are using the binaries from Github, they have Text Support ON by default. But you still have to define this before including LinaVG in your application if you wish to use Text/Font functionalities.
-
-```
-#define LINAVG_TEXT_SUPPORT
-#include <LinaVG/LinaVG.hpp>
-```
-
-Make sure you define this each time you import LinaVG.hpp. If you are using a version of library without text support, do not define this, as the compiled source files won't have definitions for text functions.
 
 ## Additional CMake configurations:
 
