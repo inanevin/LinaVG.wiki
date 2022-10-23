@@ -203,7 +203,7 @@ One non-intuitive thing about SDF texts is drop shadows. You would still use the
 
 ## Text Caching
 
-If you are drawing around 200 or more texts per-frame, performance might get a small hit (0.5-1 ms~) depending on the complexity of your texts. This hit is usually negligible all the way up to 2K or 3K texts on modern platforms running on Release mode, but if you are performance critical you can improve this.
+If you are drawing around 500 or more texts per-frame, performance might get a small hit (0.5-1 ms~, debug mode) depending on the complexity of your texts. This hit is usually negligible all the way up to 2K or 3K texts on modern platforms running on Release mode, but if you are performance critical you can improve this.
 
 ```
 LinaVG::Config.textCachingEnabled = true;
