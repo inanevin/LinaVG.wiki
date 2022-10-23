@@ -200,3 +200,16 @@ LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, r
 As you can see, you can play with the `sdfXXX` parameters to customize the thickness and softness of the SDF texts. A thickness value of 0.5 will draw the text very similary to a non-SDF text. Depending on the font, below 0.5f might make it invisible, and 1.0f might make it a full-quad. Softness determines the blur of the text, and is rather kept small, such as around 0.2f and 0.4f.
 
 One non-intuitive thing about SDF texts is drop shadows. You would still use the drop shadow parameters given in the parent class TextOptions, however SDF texts have an additional parameter, called `sdfDropShadowThickness`, which acts as the `sdfThickness` parameter but for the drop-shadow text.
+
+## Text Caching
+
+If you are drawing around 200 or more texts per-frame, performance might get a small hit (0.5-1 ms~) depending on the complexity of your texts. This hit is usually negligible all the way up to 2K or 3K texts on modern platforms running on Release mode, but if you are performance critical you can improve this.
+
+```
+LinaVG::Config.textCachingEnabled = true;
+LinaVG::Config.textCachingSDFEnabled = true;
+```
+
+By setting these two configs, before you initialize LinaVG, you can allow the system to cache calculated vertices for your strings. System keeps a map of hashed strings - vertex data on the background, and uses this data for drawing your text on the consecutive calls with the same strings. Of course this will leave a small memory footprint, but it's up to you to decide. My general advice would be anything above 300 visible texts per-frame should be cached, assuming they are static.
+
+Caching dynamic texts (like counters) does not bring any advantages, and it is recommended to skip caching them. You can use the last argument `skipCache` to skip caching functionality per DrawTextXXX call.
