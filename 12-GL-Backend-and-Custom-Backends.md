@@ -1,4 +1,8 @@
-Normally, the distributed LinaVG binaries are built with `LINAVG_BACKEND_GL` definition enabled. Meaning that the system will use OpenGL functionality to draw. The default OpenGL backend modifies certain GL states before rendering, then restores them to the previous state. So ideally it shouldn't affect your application. Please note that LinaVG does not clear any buffer, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame().
+LinaVG is distributed with two versions at the moment, GLBackend and NoBackend. NoBackend requires you to register your custom backend in your own application using LinaVG.
+
+### Default GL Backend
+
+The default OpenGL backend modifies certain GL states before rendering, then restores them to the previous state. So ideally it shouldn't affect your application. Please note that LinaVG does not clear any framebuffer, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame().
 
 Below are the modified OpenGL states, which are restored back after drawing:
 
@@ -27,15 +31,21 @@ So as any other rendering loop will do, make sure you have proper binding/unbind
 
 # Custom Backends
 
-If you are not using OpenGL, you have to define your own backend (at least at the moment of writing this document). Before doing this, you need to make sure LinaVG does not try to use it's own OpenGL backend.
+If you are not using OpenGL, you have to define your own backend. Before doing this, you need to make sure LinaVG does not try to use it's own OpenGL backend.
 
-### If you are linking against LinaVG
+## If you are linking against LinaVG using pre-built binaries
+
+Just use the version distributed as "NoBackend".
+
+## If you are compiling the LinaVG project yourself to link against
 
 Generate LinaVG project files by setting the CMake option `LINAVG_BACKEND_GL` to OFF. This will make sure LinaVG is compiled without any OpenGL functionality. Open the project, re-compile & get your static binaries. Now you are ready to define your custom backend in your own project.
 
-### If you are compiling LinaVG along with your source code
+## If you are compiling LinaVG along with your source code
 
-Make sure `LINAVG_BACKEND_GL` is undefined in Core/Backend.hpp
+Make sure you don't include BackendGL.hpp & .cpp files, they are not needed.
+Make sure `LINAVG_BACKEND_GL` is **undefined** in Core/Backend.hpp
+Simply delete the define or:
 
 ```cpp
 #undef LINAVG_BACKEND_GL
