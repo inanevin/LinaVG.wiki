@@ -163,6 +163,10 @@ style.outlineOptions.textureUVTiling = Vec2(1.0f, 1.0f);
 
 ![image](https://user-images.githubusercontent.com/3519379/173223136-29c93beb-6dab-4044-8983-ffe2d03d3862.png)
 
+## Misc
+
+Style options also offer `framebufferScale` and `aaMultiplier`, which effectively do the same thing as `globalFramebufferScale` and `globalAAMultiplier` in Config options. However, these local variables per-draw is still provided, as you might want to leave the global ones as default 1.0f, and only configure these per-draw, e.g. in order to have proper scaling depending on which monitor you are drawing in the case of multi-monitor scenarios.
+
 ## Texts
 
 Traditional texts and SDF texts have their own respective styling structs, which are explained in the Texts section.
