@@ -61,69 +61,53 @@ method to set your target backend class, BEFORE `LinaVG::Initialize` call.
 
 ## More about the backend functions
 
-Your own backend needs to implement the same functions as the example OpenGL backend.
+Your own backend needs to implement the LinaVG::Backend::BaseBackend interface.
 
 ```cpp
-// Public API, if you want to implement your own backend
-bool          Initialize();
-void          Terminate();
-void          StartFrame();
-void          DrawGradient(GradientDrawBuffer* buf);
-void          DrawTextured(TextureDrawBuffer* buf);
-void          DrawDefault(DrawBuffer* buf);
-void          DrawSimpleText(SimpleTextDrawBuffer* buf);
-void          DrawSDFText(SDFTextDrawBuffer* buf);
-void          EndFrame();
-void          BufferFontTextureAtlas(int width, int height, int offsetX, int offsetY, unsigned char* data);
-void          BindFontTexture(BackendHandle texture);
-void          SaveAPIState();
-void          RestoreAPIState();
-BackendHandle CreateFontTexture(int width, int height);
+// Inherited via BaseBackend
+virtual bool				  Initialize() override;
+virtual void				  Terminate() override;
+virtual void				  StartFrame(int threadCount) override;
+virtual void				  DrawGradient(LinaVG::GradientDrawBuffer* buf, int thread) override;
+virtual void				  DrawTextured(LinaVG::TextureDrawBuffer* buf, int thread) override;
+virtual void				  DrawDefault(LinaVG::DrawBuffer* buf, int thread) override;
+virtual void				  DrawSimpleText(LinaVG::SimpleTextDrawBuffer* buf, int thread) override;
+virtual void				  DrawSDFText(LinaVG::SDFTextDrawBuffer* buf, int thread) override;
+virtual void				  EndFrame() override;
+virtual void				  BufferFontTextureAtlas(int width, int height, int offsetX, int offsetY, unsigned char* data) override;
+virtual void				  BindFontTexture(LinaVG::BackendHandle texture) override;
+virtual void				  SaveAPIState() override;
+virtual void				  RestoreAPIState() override;
+virtual LinaVG::BackendHandle             CreateFontTexture(int width, int height) override;
 ```
 
 The functions are pretty self-explanatory, few crucial points:
 
 ### Initialize
 
-Responsible for creating shaders, buffers, buffer objects, basically any kind of rendering setup. Current GL backend uses 1 VAO, VBO and EBO to handle all drawing, with a single vertex shader, and 5 fragment shaders for default, radial gradients, textured, normal texts and sdf texts.
+This function will be called when LinaVG::Initialize() is called. Implement your own init functionality here. The example OpenGL backend creates shaders, buffers, vaos, vbos etc. here.
 
 ### StartFrame
 
-* Saves the current backend state, such as blend equations, depth mask usage, whether face culling, scissors etc. are enabled or not. 
-* Then sets these tests according to drawing needs, which are explained below this document.
-* Sets viewport, calculates ortho-projection matrix and binds the default vertex array.
+Called when `LinaVG::StartFrame` is called. `threadCount` is whatever you pass inside `LinaVG::StartFrame()`. Example OpenGL backend sets the draw state here, doesn't do any threading functionality. If you are multi-threading, you can resize your buffers according to the threadCount.
 
 ### DrawXXX
 
-Responsible for retrieving the associated buffers, and performing actual draw calls. 
-
-* Set scissors test based on the values in the target buffer.
-* Sets the correct shader.
-* Sets uniforms.
-* Binds buffers and performs draw calls.
+This is where you will receive the calculated buffers from LinaVG. You can record draw commands here, or save the buffers and call custom rendering functions to dispatch draw calls all at once.
 
 ### EndFrame
 
-Unbinds any buffers, restores API state by calling RestoreAPIState.
-
-### SaveAPIState
-
-Saves the current state of the graphics backend into a struct.
-
-### RestoresAPIState
-
-Restores the graphics backend state from the said struct.
+Called when `LinaVG::EndFrame()` is called. Example OpenGL backend unbinds buffers and resets drawing state here.
 
 ### CreateFontTexture 
 
-Creates a texture with the given width and height & returns the handle. The texture will be used for font atlas, so care about the min & mag filters.
+This is where you are supposed to allocate a texture with the given size in the GPU and return a handle. The texture will be used for font atlas, so care about the filters and other sampler settings. 
 
 ### BindFontTexture
 
-Sets the current texture handle active on Texture_2D slot.
+Handle you returned on the CreateFontTexture will be given back to you here, where you can "bind" the texture for writing. This is highly graphics API dependant.
 
 ## BufferFontTextureAtlas
 
-Assumes that a font texture was just created and bound, buffers custom data into this texture by width & height, as well as offsetX and offsetY. Used to buffer individual character glyphs into a font atlas.
-
+Assumes that a font texture was just created and bound, buffers custom data into this texture by width & height, as well as offsetX and offsetY. Used to buffer individual character glyphs into a font atlas. This is where you will write data to your texture.
 
