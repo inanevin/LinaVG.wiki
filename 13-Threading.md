@@ -7,5 +7,5 @@ With the addition of version 1.2.0, LinaVG supports threading in the sense of se
 - If you do care, pass the maximum number of threads to the call to `LinaVG::StartFrame(int threadCount)` function. This will resize the internal buffers if necessary.
 - All the `DrawXXX(...drawparams)` functions now have `DrawXXX(threadID, ...drawParams)` versions. You can let LinaVG know which thread you are calling these functions from.
 - You should note that "threadID" in this case can not be any unique identifier, it needs to be in the range of [0, threadCount).
-- Your custom backend's DrawXXX callbacks will receive a thread ID indicating the thread those buffers were calculated from.
+- Calling `LinaVG::Render(threadID)` will cause LinaVG to flush all buffers from that ID into your own custom backend's DrawXXX functions.
 - Now you can implement your own concurrent rendering routine, making sure that you use separate buffers/commandlists for separate thread IDs.
