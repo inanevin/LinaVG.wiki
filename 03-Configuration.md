@@ -35,11 +35,12 @@ Similarly, current frame buffer scale is used to multiply the size of internal s
 /// <summary>
 /// Set this to your application's framebuffer scale, e.g. OS scaling factor for high-dpi screens.
 /// </summary>
-Vec2 framebufferScale = Vec2(1.0f, 1.0f);
+float globalFramebufferScale = 0.0f;
 
 ```
 
 You should update this variable whenever your frame buffer scale changes, most window management APIs, like GLFW, provide callbacks to receive this info.
+Also, all styling options have their own local version of `framebufferScale`, in case you are drawing multiple windows on multiple monitors.
 
 ## Texture UV
 
@@ -68,9 +69,11 @@ bool enableAA = true;
 /// <summary>
 /// Size multiplier for AA vertices.
 /// </summary>
-float aaMultiplier = 1.0f;
+float globalAAMultiplier = 1.0f;
 
 ```
+
+Also, all styling options have their own local version of `aaMultiplier`, in case you are drawing multiple windows on multiple monitors.
 
 ## Unicode Fonts
 
