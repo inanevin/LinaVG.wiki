@@ -107,7 +107,7 @@ This is where you are supposed to allocate a texture with the given size in the 
 
 Handle you returned on the CreateFontTexture will be given back to you here, where you can "bind" the texture for writing. This is highly graphics API dependant.
 
-## BufferFontTextureAtlas
+### BufferFontTextureAtlas
 
 Assumes that a font texture was just created and bound, buffers custom data into this texture by width & height, as well as offsetX and offsetY. Used to buffer individual character glyphs into a font atlas. This is where you will write data to your texture.
 
