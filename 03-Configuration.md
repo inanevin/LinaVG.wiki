@@ -35,7 +35,7 @@ Similarly, current frame buffer scale is used to multiply the size of internal s
 /// <summary>
 /// Set this to your application's framebuffer scale, e.g. OS scaling factor for high-dpi screens.
 /// </summary>
-float globalFramebufferScale = 0.0f;
+float globalFramebufferScale = 1.0f;
 
 ```
 
