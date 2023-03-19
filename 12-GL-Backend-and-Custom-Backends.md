@@ -119,12 +119,12 @@ Buffers custom data into the texture given in the last `BindFontTexture` call by
 
 Here is an example scenario:
 
-- `LoadFont(myFont0) `
-- No atlasses, CreateFontTexture - return handle myTexture0
+- `LoadFont(myFont0)`
+- No atlasses, `CreateFontTexture` - return handle myTexture0
 - `BindFontTexture(myTexture0)`
 - `BufferFontTexture()` -- now you are supposed to be buffering into myTexture0
 - `LoadFont(myFont1)` -- slightly bigger font
-- Atlas size is not sufficient enough, CreateFontTexture - return handle myTexture1
+- Atlas size is not sufficient enough, `CreateFontTexture` - return handle myTexture1
 - `BindFontTexture(myTexture1)`
 - `BufferFontTexture()` -- now you are supposed to be buffering into myTexture1
 - `LoadFont(myFont2)` -- small font
