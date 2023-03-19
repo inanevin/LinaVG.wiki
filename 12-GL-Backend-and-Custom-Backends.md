@@ -99,15 +99,37 @@ This is where you will receive the calculated buffers from LinaVG. You can recor
 
 Called when `LinaVG::EndFrame()` is called. Example OpenGL backend unbinds buffers and resets drawing state here.
 
+### Save/Restore API state
+
+Called by the example GL backend internally to save/restore GL state, also called by the font loader in-between creating new texture atlases, in case you need to make state changes on your custom backend.
+
 ### CreateFontTexture 
 
 This is where you are supposed to allocate a texture with the given size in the GPU and return a handle. The texture will be used for font atlas, so care about the filters and other sampler settings. 
 
 ### BindFontTexture
 
-Handle you returned on the CreateFontTexture will be given back to you here, where you can "bind" the texture for writing. This is highly graphics API dependant.
+Handle you returned on the CreateFontTexture will be given back to you here, where you can "bind" the texture for writing. When you call LoadFont, it will either create a new texture and call CreateFontTexture, or use a previously created one for atlas purposes. That's why this method exists. So, LinaVG does not create a texture per font you load. 
 
 ### BufferFontTextureAtlas
 
-Assumes that a font texture was just created and bound, buffers custom data into this texture by width & height, as well as offsetX and offsetY. Used to buffer individual character glyphs into a font atlas. This is where you will write data to your texture.
+Buffers custom data into the texture given in the last BindFontTexture call by width & height, as well as offsetX and offsetY. Used to buffer individual character glyphs into a font atlas. This is where you will write data to your texture.
+
+### Some remarks about the combination of CreateFontTexture, BindFontTexture and BufferFontTextureAtlas
+
+Here is an example scenario:
+
+- LoadFont(myFont0) 
+- No atlasses, CreateFontTexture - return handle myTexture0
+- BindFontTexture(myTexture0)
+- BufferFontTexture() -- now you are supposed to be buffering into myTexture0
+- LoadFont(myFont1) -- slightly bigger font
+- Atlas size is not sufficient enough, CreateFontTexture - return handle myTexture1
+- BindFontTexture(myTexture1)
+- BufferFontTexture() -- now you are supposed to be buffering into myTexture1
+- LoadFont(myFont2) -- small font
+- Atlas that was created for the first time (myTexture0) has sufficient enough size.
+- BindFontTexture(myTexture0)
+- BufferFontTexture() -- now you are supposed to be buffering into myTexture0
+
 
