@@ -16,8 +16,9 @@ void LoadFontFromMemory(void* data, size_t dataSize, bool loadAsSDF, BackendHand
 
 LoadFont functions expect a `uniqueID`. When you want to draw using this font, make sure to set the TextOptions.font (or SDFTextOptions.font) parameter to the same `uniqueID` you pass here.
 
-
 You can use loadAsSDF parameter to load your fonts as SDF, which will be explained later on. Size parameter determines the height of the character glyphs, meanwhile width is automatically calculated based on size. 
+
+Both LoadFontXXX functions also have thread-safe versions LoadFontXXXThreadSafe in case you want to load them during your parallel resource-loading routines. Thread-safety is achieved by a simple `std::mutex` and a `lock_guard`, so mind the overhead.
 
 Normally, LoadFont function loads all the characters in the ASCII character set (32-128). If your font contains additional characters, you can define a custom range in 32-bit encoding to load those character ranges. Whatever array you pass, each pair of elements will be treated as a range.
 
@@ -31,7 +32,7 @@ GlyphEncoding customRanges2[] = {0x015F, 0x00E7F};
 someOtherFont                 = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", false, 28, customRanges2, 2);
 ```
 
-Additional glyphs are usually used to render non-ASCII unicode characters. Remember to enable unicode support for text drawing functionality by setting `Config.useUnicodeEncoding` to true. Also, remember to send your strings in utf-8 encoding:
+Additional glyphs are usually used to render non-ASCII unicode characters. Remember to enable unicode support for text drawing functionality by setting `Config.useUnicodeEncoding` to true. Also, remember to send your strings in utf-8 encoding, here is a cpp11 example:
 
 ```cpp
 LinaVG::DrawTextNormal(u8"My test string", ....);
