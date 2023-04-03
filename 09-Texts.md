@@ -8,13 +8,15 @@ You can use LoadFont function to load your target fonts. LinaVG uses FreeType fo
 
 ```cpp
 // For loading from file
-void LoadFont(const char* file, bool loadAsSDF, BackendHandle uniqueID, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
+LinaVGFont* LoadFont(const char* file, bool loadAsSDF, BackendHandle uniqueID, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
 
 // For loading from memory
-void LoadFontFromMemory(void* data, size_t dataSize, bool loadAsSDF, BackendHandle uniqueID, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
+LinaVGFont* LoadFontFromMemory(void* data, size_t dataSize, bool loadAsSDF, BackendHandle uniqueID, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
 ```
 
-LoadFont functions expect a `uniqueID`. When you want to draw using this font, make sure to set the TextOptions.font (or SDFTextOptions.font) parameter to the same `uniqueID` you pass here.
+LoadFont functions returns the created font instance. When you want to draw using this font, make sure to set the TextOptions.font (or SDFTextOptions.font) parameter to the returned pointer.
+
+**You are responsible for deleting the font pointers when you are done with LinaVG & terminated the system.**
 
 You can use loadAsSDF parameter to load your fonts as SDF, which will be explained later on. Size parameter determines the height of the character glyphs, meanwhile width is automatically calculated based on size. 
 
