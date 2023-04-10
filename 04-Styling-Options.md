@@ -165,7 +165,12 @@ style.outlineOptions.textureUVTiling = Vec2(1.0f, 1.0f);
 
 ## Misc
 
-Style options also offer `framebufferScale` and `aaMultiplier`, which effectively do the same thing as `globalFramebufferScale` and `globalAAMultiplier` in Config options. However, these local variables per-draw is still provided, as you might want to leave the global ones as default 1.0f, and only configure these per-draw, e.g. in order to have proper scaling depending on which monitor you are drawing in the case of multi-monitor scenarios.
+Style options also offer:
+* `frameBufferScale`: Multiplied together with `Config.globalFramebufferScale` to affect the thickness of the lines and borders/outlines.
+* `aaEnabled`: Controls whether to enable/disable AA outlines to smooth the shapes.
+* `aaMultiplier`: Multiplied together with the `Config.globalAAMultiplier` to determine the AA thickness.
+
+Most commonly you would leave the Config.globalXXX as 1.0f and only configure the style option's properties per-draw, e.g. in order to have proper scaling depending on which monitor you are drawing in the case of multi-monitor scenarios.
 
 ## Texts
 
