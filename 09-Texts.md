@@ -20,7 +20,7 @@ LoadFont functions returns the created font instance. When you want to draw usin
 
 You can use loadAsSDF parameter to load your fonts as SDF, which will be explained later on. Size parameter determines the height of the character glyphs, meanwhile width is automatically calculated based on size. 
 
-Both LoadFontXXX functions also have thread-safe versions LoadFontXXXThreadSafe in case you want to load them during your parallel resource-loading routines. Thread-safety is achieved by a simple `std::mutex` and a `lock_guard`, so mind the overhead.
+**LoadFontXXX functions are not thread-safe! So remember to wrap them around mutexes if you are going to be calling them from multiple threads.**
 
 Normally, LoadFont function loads all the characters in the ASCII character set (32-128). If your font contains additional characters, you can define a custom range in 32-bit encoding to load those character ranges. Whatever array you pass, each pair of elements will be treated as a range.
 
