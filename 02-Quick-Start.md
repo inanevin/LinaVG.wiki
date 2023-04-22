@@ -1,4 +1,5 @@
-Below is a bare-minimum implementation steps for drawing with LinaVG. As said in the home page, it's assumed that your application already has a graphics rendering backend setup and running, of course along with a window with a valid context.
+Below is a bare-minimum implementation steps for drawing with LinaVG. As said in the home page, it's assumed that your application already has a graphics rendering backend setup and running, of course along with a window with a valid context. Check [Custom Backends](https://github.com/inanevin/LinaVG/wiki/12-GL-Backend-and-Custom-Backends) for more information.
+
 ```cpp
 
 // Include LinaVG
