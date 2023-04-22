@@ -7,8 +7,7 @@ LinaVG::SetClipSizeX(BackendHandle posX, int threadID = 0);
 LinaVG::SetClipSizeY(BackendHandle posX, int threadID = 0);
 ```
 
-When you set these to anything rather than 0, LinaVG will perform scissors operations on the rectangle you have defined. Keep in mind that everything is expected in the coordinate system where top-left is (0,0) and bottom-right is (screenWidth, screenHeight).
-
+Whatever LinaVG::DrawXXX command you execute, it will use the latest set clip properties. So when you receive DrawBuffers on your backend code, you will have access to individual clip information for each buffer to be rendererd.
 
 ```cpp
 StyleOptions opts;
