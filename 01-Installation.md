@@ -1,51 +1,41 @@
-
 You can use LinaVG by either statically linking against LinaVG library or compiling it along with your source code. Please refer to [Releases](https://github.com/inanevin/LinaVG/releases/) for both the source code and pre-built binaries. LinaVG depends on FreeType for font loading.
 
-On Github, 3 packages are provided:
+### Linking against pre-built libraries:
 
-- LinaVG static pre-built binaries with GL Backend enabled.
-- LinaVG static pre-build binaries with no backend. This means you have to implement your own custom GUI Backend for drawing. Check out [Custom Backens](https://github.com/inanevin/LinaVG/wiki/12-GL-Backend-and-Custom-Backends).
-- Source code for compiling & building on your own, or directly including into your own application.
+If you are going to use text drawing:
 
-In order to use LinaVG in your application, you need to:
-
-* Link against FreeType. (If you are using a LinaVG binary built with LINAVG_TEXT_SUPPORT option)
-* Link against Glad (or have the source ready in your project's include directories). (If you are using a LinaVG binary built with LINAVG_BACKEND_GL option)
+* Link against FreeType. Binary and include files are given in the Release package.
 * Link against LinaVG.
-(also of course include their include directories)
+* ```#define LINAVG_TEXT_SUPPORT``` before including LinaVG: ```#include <LinaVG/LinaVG.hpp>```
+
+If you are **not** going to use text drawing:
+
+* Link against LinaVG.
 
 Example in CMake:
 
 ```shell
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/vendor/freetype/include)
-target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/vendor/glad/include)
 target_include_directories(${PROJECT_NAME} PUBLIC ${CMAKE_SOURCE_DIR}/vendor/LinaVG/include)
 target_link_libraries(${PROJECT_NAME}
  PUBLIC ${CMAKE_SOURCE_DIR}/vendor/freetype/lib/${TARGET_ARCHITECTURE}/$<CONFIGURATION>/freetype.lib
- PUBLIC ${CMAKE_SOURCE_DIR}/vendor/glad/lib/${TARGET_ARCHITECTURE}/$<CONFIGURATION>/glad.lib
  PUBLIC ${CMAKE_SOURCE_DIR}/vendor/LinaVG/lib/${TARGET_ARCHITECTURE}/$<CONFIGURATION>/LinaVG.lib
 )
 ```
 
-The correct pre-built binaries for FreeType and Glad are distributed alongside LinaVG binaries in releases. If you wish to manually build FreeType and Glad, used source versions for them are available in [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/dev_linavg)
+If you wish to manually built FreeType, you can find the correct version by checking [Lina Dependencies repository.](https://github.com/inanevin/LinaDependencies/tree/dev_linavg)
 
-If you are compiling LinaVG along with your own application, you need to define:
+### Compiling LinaVG alongside your application:
 
+- Include LinaVG source files to your application appropriately.
 - `LINAVG_TEXT_SUPPORT` if you want to use Text Rendering. Doing this will force you to link your application against FreeType.
-- `LINAVG_BACKEND_GL` if you want to use the GL Backend. Doing this will force you to either link your application against Glad or have Glad include directory available in your project.
 
-
-You can define these macros before including LinaVG, but it's recommended to add them as compile options globally/project-wide.
+In both cases, you can define `LINAVG_TEXT_SUPPORT` before including LinaVG, but it's recommended to add them as compile options globally/project-wide.
 If you manually define them, make sure you define them everywhere you include LinaVG.
-
-```
-#define LINAVG_TEXT_SUPPORT
-#include <LinaVG/LinaVG.hpp>
-```
 
 # Running Examples
 
-If you'd like to browse the example application, you can just download the git repository and build it using CMake.
+If you'd like to browse the example application, you can just download the git repository and build it using CMake. Example application uses GLFW for window management, OpenGL for app and LinaVG backend, and Glad for loading function pointers.
 
 ```shell
 
@@ -71,5 +61,4 @@ Building with CMake also downloads the necessary dependency binaries (FreeType a
 ## Additional CMake configurations:
 
 * LINAVG_BUILD_EXAMPLES - ON by default
-* LINAVG_BACKEND_GL - ON by default
 * LINAVG_TEXT_SUPPORT - ON by default
