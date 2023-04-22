@@ -10,7 +10,7 @@ First of all you can check these examples:
 
 First create a new class deriving from `LinaVG::Backend::BaseBackend` interface. Then before initializaing LinaVG, just call:
 
-`LinaVG::Backend::BaseBackend::SetBackend(myOwnBackendInstance)`
+`LinaVG::Backend::BaseBackend::SetBackend(myOwnBackendInstance);`
 
 ```cpp
 // Inherited via BaseBackend
