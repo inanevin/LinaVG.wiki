@@ -1,8 +1,8 @@
-LinaVG is distributed with two versions at the moment, GLBackend and NoBackend. NoBackend requires you to register your custom backend in your own application using LinaVG.
+LinaVG itself does not provide any kind of rendering functionality. It simply handles all kinds of buffer generation depending on what you want to draw, and sends the data in optimized batches to the custom backend you provide. Of course, example application has a custom OpenGL backend example which you can very well use in your own projects.
 
-### Default GL Backend
+### Example GL Backend
 
-The default OpenGL backend modifies certain GL states before rendering, then restores them to the previous state. So ideally it shouldn't affect your application. Please note that LinaVG does not clear any framebuffer, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame().
+The example OpenGL backend modifies certain GL states before rendering, then restores them to the previous state. So ideally it shouldn't affect your application. Please note that this backend does not clear any framebuffers, so if you are using multiple frame buffers make sure that you clear your buffers accordingly before calling LinaVG::StartFrame() while using this backend.
 
 Below are the modified OpenGL states, which are restored back after drawing:
 
