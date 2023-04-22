@@ -42,7 +42,7 @@ Called when `LinaVG::EndFrame()` is called. Example OpenGL backend unbinds buffe
 
 ### Save/Restore API state
 
-Called by the example GL backend internally to save/restore GL state, also called by the font loader in-between creating new texture atlases, in case you need to make state changes on your custom backend.
+Called by the font loader in-between creating new texture atlases, in case you need to make state changes on your custom backend. In the case of example GL backend, it also uses to internally change API state.
 
 ### CreateFontTexture 
 
