@@ -14,19 +14,6 @@ float globalFramebufferScale = 1.0f;
 You should update this variable whenever your frame buffer scale changes, most window management APIs, like GLFW, provide callbacks to receive this info.
 Also, all styling options have their own local version of `framebufferScale`, in case you are drawing multiple windows on multiple monitors.
 
-## Texture UV
-
-You can flip the Y UV of the rendered textures by using:
-
-```cpp
-
-/// <summary>
-/// Flips the Y coordinate of texture UVs.
-/// </summary>
-bool flipTextureUVs = false;
-
-```
-
 ## Toggle AA
 
 You can toggle anti-aliasing and set AA width by using:
