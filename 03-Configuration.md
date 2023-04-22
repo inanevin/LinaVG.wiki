@@ -1,34 +1,6 @@
 LinaVG provides a variety of configuration variables to tweak the rendering logic. All these can be found under the **Configuration** struct in **Core/Common.hpp** file. Some of them are crucially important such as Display Config or Framebuffer Scale and this document goes over a few of those.
 
-## Display Config
-
-LinaVG uses the current display size for Viewport and Scissor operations, so your application needs to set them before initializing LinaVG. Also, whenever your application's display properties change, you should update these variables.
-
-```cpp
-
-/// <summary>
-/// Set this to your application's display pos X (viewport pos).
-/// </summary>
-unsigned int displayPosX = 0;
-
-/// <summary>
-/// Set this to your application's display pos Y (viewport pos).
-/// </summary>
-unsigned int displayPosY = 0;
-
-/// <summary>
-/// Set this to your application's display width.
-/// </summary>
-unsigned int displayWidth = 0;
-
-/// <summary>
-/// Set this to your application's display height.
-/// </summary>
-unsigned int displayHeight = 0;
-
-```
-
-Similarly, current frame buffer scale is used to multiply the size of internal shapes, such as AA thickness, extruded lines etc. This scale factor corresponds to operating system's scaling factor on e.g. high-dpi screens.
+Current frame buffer scale is used to multiply the size of internal shapes, such as AA thickness, extruded lines etc. This scale factor corresponds to operating system's scaling factor on e.g. high-dpi screens.
 
 ```cpp
 
