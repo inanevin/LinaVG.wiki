@@ -64,21 +64,6 @@ std::function<void(const LINAVG_STRING&)> logCallback;
 
 ```
 
-## Debugging
-
-You can use various debug configs to change rendering functionality or get info about draw calls, triangle count etc.
-
-```cpp
-
-/// <summary>
-/// For debugging purposes, sets to draw polygon/wireframe mode.
-/// </summary>
-bool debugWireframeEnabled = false;
-
-```
-
-Look for variables starting with `debug`.
-
 ## Standard Library Functionality
 
 LinaVG uses some standard library functions for internal logic. All these functions are exposed to custom macros which you can define in order to use your own structures instead of std namespace. Defining them will only work if you are building LinaVG along with your application. Use these macros before including "LinaVG.hpp" to override them.
