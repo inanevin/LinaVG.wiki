@@ -2,6 +2,12 @@ LinaVG itself does not provide any kind of rendering functionality. It simply ha
 
 ### Creating a custom backend
 
+First of all you can check these examples:
+
+- [LinaVG Example Project OpenGL Backend](https://github.com/inanevin/LinaVG/blob/master/Examples/src/Backends/GL/GLBackend.cpp)
+- [Lina Engine Backend for LinaVG](https://github.com/inanevin/LinaEngine/blob/directx12/LinaCore/src/Graphics/Core/GUIBackend.cpp)
+- Related to the second one: [Lina Engine GUI Renderer](https://github.com/inanevin/LinaEngine/blob/directx12/LinaCore/src/Graphics/Core/GUIRenderer.cpp)
+
 Your own backend needs to implement the LinaVG::Backend::BaseBackend interface.
 
 ```cpp
