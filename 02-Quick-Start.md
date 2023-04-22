@@ -4,12 +4,6 @@ Below is a bare-minimum implementation steps for drawing with LinaVG. As said in
 // Include LinaVG
 #include "LinaVG.hpp"
 
-// Configure display properties based on your application window
-LinaVG::Config.displayPosX   = 0;
-LinaVG::Config.displayPosY   = 0;
-LinaVG::Config.displayWidth  = myDisplayWidth;
-LinaVG::Config.displayHeight = myDisplayHeight;
-
 // Initialize LinaVG
 LinaVG::Initialize();
 
