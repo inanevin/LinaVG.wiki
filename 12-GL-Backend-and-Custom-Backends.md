@@ -42,7 +42,11 @@ Called when `LinaVG::StartFrame` is called. `threadCount` is whatever you pass i
 
 ### DrawXXX
 
-This is where you will receive the calculated buffers from LinaVG. You can record draw commands here, or save the buffers and call custom rendering functions to dispatch draw calls all at once.
+This is where you will receive the calculated buffers from LinaVG. You can record draw commands here, or save the buffers and call custom rendering functions to dispatch draw calls all at once. Each received buffer contains:
+
+- Vertex & index data
+- Clip/scissors data
+- Draw parameters for the draw type.
 
 ### EndFrame
 
