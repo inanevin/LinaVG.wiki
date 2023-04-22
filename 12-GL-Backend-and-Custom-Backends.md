@@ -8,7 +8,7 @@ First of all you can check these examples:
 - [Lina Engine Backend for LinaVG](https://github.com/inanevin/LinaEngine/blob/directx12/LinaCore/src/Graphics/Core/GUIBackend.cpp)
 - Related to the second one: [Lina Engine GUI Renderer](https://github.com/inanevin/LinaEngine/blob/directx12/LinaCore/src/Graphics/Core/GUIRenderer.cpp)
 
-First create a new class deriving from LinaVG::Backend::BaseBackend interface. Then before initializaing LinaVG, just call:
+First create a new class deriving from `LinaVG::Backend::BaseBackend` interface. Then before initializaing LinaVG, just call:
 
 `LinaVG::Backend::BaseBackend::SetBackend(myOwnBackendInstance)`
 
