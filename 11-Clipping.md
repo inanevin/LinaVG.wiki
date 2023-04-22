@@ -1,26 +1,10 @@
 LinaVG supports clipping via global configuration values. You can use these:
 
 ```cpp
-/// <summary>
-/// X position of the clip rectangle. 0,0 = Top-left
-/// </summary>
-BackendHandle clipPosX = 0;
-
-/// <summary>
-/// Y position of the clip rectangle. 0,0 = Top-left
-/// </summary>
-BackendHandle clipPosY = 0;
-
-/// <summary>
-/// Clip rectangle width.
-/// </summary>
-BackendHandle clipSizeX = 0;
-
-/// <summary>
-/// Clip rectangle height.
-/// </summary>
-BackendHandle clipSizeY = 0;
-
+LinaVG::SetClipPosX(BackendHandle posX, int threadID = 0);
+LinaVG::SetClipPosY(BackendHandle posX, int threadID = 0);
+LinaVG::SetClipSizeX(BackendHandle posX, int threadID = 0);
+LinaVG::SetClipSizeY(BackendHandle posX, int threadID = 0);
 ```
 
 When you set these to anything rather than 0, LinaVG will perform scissors operations on the rectangle you have defined. Keep in mind that everything is expected in the coordinate system where top-left is (0,0) and bottom-right is (screenWidth, screenHeight).
