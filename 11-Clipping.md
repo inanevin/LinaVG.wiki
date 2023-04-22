@@ -7,7 +7,7 @@ LinaVG::SetClipSizeX(BackendHandle posX, int threadID = 0);
 LinaVG::SetClipSizeY(BackendHandle posX, int threadID = 0);
 ```
 
-Whatever LinaVG::DrawXXX command you execute, it will use the latest set clip properties. So when you receive DrawBuffers on your backend code, you will have access to individual clip information for each buffer to be rendererd.
+Whatever LinaVG::DrawXXX command you execute, it will use the latest set clip properties. So when you receive DrawBuffers on your backend code, you will have access to individual clip information for each buffer to be rendered.
 
 ```cpp
 StyleOptions opts;
