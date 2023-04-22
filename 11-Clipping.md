@@ -18,10 +18,10 @@ const Vec2 max = Vec2(startPos.x + size.x / 2.0f, startPos.y + size.y / 2.0f);
 
 if (clippingEnabled)
 {
-    Config.clipPosX  = static_cast<BackendHandle>(min.x);
-    Config.clipPosY  = static_cast<BackendHandle>(min.y);
-    Config.clipSizeX = static_cast<BackendHandle>(size.x);
-    Config.clipSizeY = static_cast<BackendHandle>(size.y);
+    LinaVG::SetClipPosX(static_cast<BackendHandle>(min.x));
+    LinaVG::SetClipPosY(static_cast<BackendHandle>(min.y));
+    LinaVG::SetClipSizeX(static_cast<BackendHandle>(size.x));
+    LinaVG::SetClipSizeY(static_cast<BackendHandle>(size.y));
 }
 
 // Main rect.
@@ -39,10 +39,10 @@ TextOptions textOpts;
 textOpts.font = m_defaultFont;
 LinaVG::DrawTextNormal("This text is clipped by the black rectangle.", Vec2(min.x - 50, min.y + 250), textOpts, 0.0f, 2);
 
-Config.clipPosX  = 0;
-Config.clipPosY  = 0;
-Config.clipSizeX = 0;
-Config.clipSizeY = 0;
+LinaVG::SetClipPosX(0);
+LinaVG::SetClipPosY(0);
+LinaVG::SetClipSizeX(0);
+LinaVG::SetClipSizeY(0);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173237763-6676be83-4851-4053-b1a7-a8980d89fdd2.png)
