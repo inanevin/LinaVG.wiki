@@ -4,8 +4,10 @@ Below is a bare-minimum implementation steps for drawing with LinaVG. As said in
 // Include LinaVG
 #include "LinaVG.hpp"
 
-// Initialize LinaVG
+// Set the rendering backend, you either provide your own custom backend, or can make use of the example OpenGL backend provided in the Examples project.
 LinaVG::Backend::BaseBackend::SetBackend(new MyLinaVGBackend());
+
+// Init LinaVG
 LinaVG::Initialize();
 
 // Your application loop
