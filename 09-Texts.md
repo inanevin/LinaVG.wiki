@@ -34,11 +34,13 @@ GlyphEncoding customRanges2[] = {0x015F, 0x00E7F};
 someOtherFont                 = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", false, 28, customRanges2, 2);
 ```
 
-Additional glyphs are usually used to render non-ASCII unicode characters. Remember to enable unicode support for text drawing functionality by setting `Config.useUnicodeEncoding` to true. Also, remember to send your strings in utf-8 encoding, here is a cpp11 example:
+Additional glyphs are usually used to render non-ASCII unicode characters. Remember to send your strings in utf-8 encoding, here is a cpp11 example:
 
 ```cpp
 LinaVG::DrawTextNormal(u8"My test string", ....);
 ```
+
+For above C++11 where there is no implicit conversion between u8string and string, you can still encode your string into a wstring using wchars, and convert back to string/const char* and send it to DrawTextXXX functions.
 
 ## Traditional Texts
 
