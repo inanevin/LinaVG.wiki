@@ -1,12 +1,31 @@
 LinaVG supports both traditional and SDF texts. Both of them share common properties, but API is separated for the sake of clarity.
 
-Prior to text rendering, you first got to load a font first.
+Prior to text rendering, you have to initialize font loading state and bind callback functions for buffering font atlas data.
+
+```cpp
+LinaVG::Text::Initialize();
+LinaVG::Text::GetCallbacks().fontTextureBind = std::bind(&GLBackend::BindFontTexture, m_renderingBackend, std::placeholders::_1);
+LinaVG::Text::GetCallbacks().fontTextureCreate = std::bind(&GLBackend::CreateFontTexture, m_renderingBackend, std::placeholders::_1, std::placeholders::_2);
+LinaVG::Text::GetCallbacks().fontTextureBufferData =std::bind(&GLBackend::BufferFontTextureAtlas, m_renderingBackend, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4, std::placeholders::_5);
+LinaVG::Text::GetCallbacks().fontTextureBufferEnd = std::bind(&GLBackend::BufferEnded, m_renderingBackend);
+```
+
+When loading a font, LinaVG will adjust atlas configuration based on LinaVG::Config. It might ask you to create atlas textures, then buffer some glyph data into those textures given glyph size and offsets. By setting up above callbacks you can tie those actions to your own rendering backend.
+
+Above code initializes the text state, so don't forget to terminate it before your app exits.
+
+```cpp
+LinaVG::Text::Terminate();
+```
 
 ## Font Loading
 
-You can use LoadFont function to load your target fonts. LinaVG uses FreeType for font loading, so you can check their [page](https://freetype.org/freetype2/docs/index.html) to learn about the supported formats.
+
+
+During your app lifetime you can use LoadFont function to load your target fonts. LinaVG uses FreeType for font loading, so you can check their [page](https://freetype.org/freetype2/docs/index.html) to learn about the supported formats.
 
 ```cpp
+
 // For loading from file
 LinaVGFont* LoadFont(const char* file, bool loadAsSDF, BackendHandle uniqueID, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
 
@@ -37,7 +56,7 @@ someOtherFont                 = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-
 Additional glyphs are usually used to render non-ASCII unicode characters. Remember to send your strings in utf-8 encoding, here is a cpp11 example:
 
 ```cpp
-LinaVG::DrawTextNormal(u8"My test string", ....);
+lvgDrawer.DrawTextNormal(u8"My test string", ....);
 ```
 
 For above C++11 where there is no implicit conversion between u8string and string, you can still encode your string into a wstring using wchars, and convert back to string/const char* and send it to DrawTextXXX functions.
@@ -72,11 +91,11 @@ If you set a font handle, you have to make sure that that font was loaded as non
 ```cpp
 TextOptions textOpts;
 textOpts.font = textDemoFont;
-LinaVG::DrawTextNormal("This is a normal text.", startPos, textOpts, rotateAngle, 1);
+lvgDrawer.DrawTextNormal("This is a normal text.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
 textOpts.dropShadowOffset = Vec2(2, 2);
-LinaVG::DrawTextNormal("Drop shadow.", startPos, textOpts, rotateAngle, 1);
+lvgDrawer.DrawTextNormal("Drop shadow.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
 textOpts.color.start = Vec4(1, 0, 0, 1);
@@ -95,7 +114,7 @@ startPos.y += 50;
 textOpts.wrapWidth       = 100;
 textOpts.dropShadowColor = Vec4(1, 0, 0, 1);
 textOpts.color           = Vec4(1, 1, 1, 1);
-LinaVG::DrawTextNormal("This is a wrapped text with a colored drop shadow.", startPos, textOpts, rotateAngle, 1);
+lvgDrawer.DrawTextNormal("This is a wrapped text with a colored drop shadow.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
 textOpts.wrapWidth            = 100;
@@ -106,7 +125,7 @@ textOpts.color.end            = Vec4(1, 1, 1, 1);
 textOpts.color.gradientType   = GradientType::Vertical;
 const Vec2 size               = LinaVG::CalculateTextSize("Center alignment and vertical gradient.", textOpts);
 startPos.x += size.x / 2.0f;
-LinaVG::DrawTextNormal("Center alignment and vertical gradient.", startPos, textOpts, rotateAngle, 1);
+lvgDrawer.DrawTextNormal("Center alignment and vertical gradient.", startPos, textOpts, rotateAngle, 1);
 
 startPos.x += 300;
 textOpts.color       = Vec4(0.8f, 0.1f, 0.1f, 1.0f);
@@ -137,19 +156,19 @@ const float    beforeSDFStartPos = startPos.y;
 SDFTextOptions sdfOpts;
 sdfOpts.font         = textDemoSDFFont;
 sdfOpts.sdfThickness = 0.55f;
-LinaVG::DrawTextSDF("An SDF text.", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("An SDF text.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.sdfThickness  = 0.6f;
 sdfOpts.color.start   = Vec4(1, 0, 0, 1);
 sdfOpts.color.end     = Vec4(0, 0, 1, 1);
-LinaVG::DrawTextSDF("Thicker SDF text", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("Thicker SDF text", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.sdfThickness = 0.7f;
 sdfOpts.sdfSoftness  = 2.0f;
 sdfOpts.color        = Vec4(0.1f, 0.8f, 0.1f, 1.0f);
-LinaVG::DrawTextSDF("Smoother text", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("Smoother text", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.color               = Vec4(1, 1, 1, 1);
@@ -157,21 +176,21 @@ sdfOpts.sdfThickness        = 0.6f;
 sdfOpts.sdfSoftness         = 0.5f;
 sdfOpts.sdfOutlineThickness = 0.1f;
 sdfOpts.sdfOutlineColor     = Vec4(0, 0, 0, 1);
-LinaVG::DrawTextSDF("Outlined SDF text", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("Outlined SDF text", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.sdfThickness        = 0.8f;
 sdfOpts.sdfSoftness         = 0.5f;
 sdfOpts.sdfOutlineThickness = 0.3f;
 sdfOpts.sdfOutlineColor     = Vec4(0, 0, 0, 1);
-LinaVG::DrawTextSDF("Thicker outline.", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("Thicker outline.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y += 50;
 sdfOpts.sdfDropShadowThickness = 0.6f;
 sdfOpts.dropShadowOffset       = Vec2(5, 5);
 sdfOpts.sdfOutlineThickness    = 0.0f;
 sdfOpts.sdfThickness           = 0.6f;
-LinaVG::DrawTextSDF("Drop shadow.", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("Drop shadow.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y = beforeSDFStartPos;
 startPos.x += 550;
@@ -187,19 +206,19 @@ startPos.x += 300;
 sdfOpts.wrapWidth      = 150;
 sdfOpts.alignment      = TextAlignment::Right;
 sdfOpts.newLineSpacing = 15;
-LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
 
 sdfOpts.sdfThickness           = 0.6f;
 sdfOpts.wrapWidth              = 150;
 sdfOpts.alignment              = TextAlignment::Right;
-LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, rotateAngle, 1);
 
 startPos.y = beforeSDFStartPos;
 startPos.x += 300;
 sdfOpts.wrapWidth      = 150;
 sdfOpts.alignment      = TextAlignment::Right;
 sdfOpts.newLineSpacing = 15;
-LinaVG::DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
+lvgDrawer.DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
 ```
 ![image](https://user-images.githubusercontent.com/3519379/173236531-e559dc1a-430c-4212-ab21-3b37a9862bf4.png)
 
