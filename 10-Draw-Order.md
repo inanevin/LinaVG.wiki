@@ -11,9 +11,9 @@ This logic applies in per-draw-order basis. So, if you draw two rectangles inter
 StyleOptions opts;
 opts.isFilled =true;
 opts.color = Vec4(1,0,0,1);
-LinaVG::DrawRect(Vec2(300, 300), Vec2(500, 500), opts);
+lvgDrawer.DrawRect(Vec2(300, 300), Vec2(500, 500), opts);
 opts.color = Vec4(0,0,1,1);
-LinaVG::DrawRect(Vec2(400, 300), Vec2(600, 500), opts);
+lvgDrawer.DrawRect(Vec2(400, 300), Vec2(600, 500), opts);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173237284-b810298c-ba98-4979-ad51-7baecbd955fe.png)
@@ -26,9 +26,9 @@ We can fix this by setting a manual draw order:
 StyleOptions opts;
 opts.isFilled =true;
 opts.color = Vec4(1,0,0,1);
-LinaVG::DrawRect(Vec2(300, 300), Vec2(500, 500), opts, 0.0f, 0);
+lvgDrawer.DrawRect(Vec2(300, 300), Vec2(500, 500), opts, 0.0f, 0);
 opts.color = Vec4(0,0,1,1);
-LinaVG::DrawRect(Vec2(400, 300), Vec2(600, 500), opts, 0.0f, 1);
+lvgDrawer.DrawRect(Vec2(400, 300), Vec2(600, 500), opts, 0.0f, 1);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173237267-a864785c-6015-4cad-8a23-36d7427f6201.png)
