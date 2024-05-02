@@ -78,7 +78,7 @@ LINAVG_API void DrawLines(Vec2* points, int count, StyleOptions& style, LineCapD
  points.push_back(Vec2(startPos.x + 200, startPos.y + 300));
  points.push_back(Vec2(startPos.x + 600, startPos.y + 300));
  points.push_back(Vec2(startPos.x + 700, startPos.y));
- LinaVG::DrawLines(&points[0], static_cast<int>(points.size()), defaultStyle, lineCap, jointType, 1, true);
+ lvgDrawer.DrawLines(&points[0], static_cast<int>(points.size()), defaultStyle, lineCap, jointType, 1, true);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173226361-6caaa9dc-fb03-4d34-a917-feeeeb20d83c.png)
