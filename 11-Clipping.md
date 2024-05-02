@@ -1,10 +1,10 @@
 LinaVG supports clipping via global configuration values. You can use these:
 
 ```cpp
-LinaVG::SetClipPosX(BackendHandle posX, int threadID = 0);
-LinaVG::SetClipPosY(BackendHandle posX, int threadID = 0);
-LinaVG::SetClipSizeX(BackendHandle posX, int threadID = 0);
-LinaVG::SetClipSizeY(BackendHandle posX, int threadID = 0);
+lvgDrawer.SetClipPosX(BackendHandle posX, int threadID = 0);
+lvgDrawer.SetClipPosY(BackendHandle posX, int threadID = 0);
+lvgDrawer.SetClipSizeX(BackendHandle posX, int threadID = 0);
+lvgDrawer.SetClipSizeY(BackendHandle posX, int threadID = 0);
 ```
 
 Whatever LinaVG::DrawXXX command you execute, it will use the latest set clip properties. So when you receive DrawBuffers on your backend code, you will have access to individual clip information for each buffer to be rendered.
@@ -18,31 +18,31 @@ const Vec2 max = Vec2(startPos.x + size.x / 2.0f, startPos.y + size.y / 2.0f);
 
 if (clippingEnabled)
 {
-    LinaVG::SetClipPosX(static_cast<BackendHandle>(min.x));
-    LinaVG::SetClipPosY(static_cast<BackendHandle>(min.y));
-    LinaVG::SetClipSizeX(static_cast<BackendHandle>(size.x));
-    LinaVG::SetClipSizeY(static_cast<BackendHandle>(size.y));
+    lvgDrawer.SetClipPosX(static_cast<BackendHandle>(min.x));
+    lvgDrawer.SetClipPosY(static_cast<BackendHandle>(min.y));
+    lvgDrawer.SetClipSizeX(static_cast<BackendHandle>(size.x));
+    lvgDrawer.SetClipSizeY(static_cast<BackendHandle>(size.y));
 }
 
 // Main rect.
 opts.color = Vec4(0, 0, 0, 1);
-LinaVG::DrawRect(min, max, opts, 0.0f, 1);
+lvgDrawer.DrawRect(min, max, opts, 0.0f, 1);
 
 // Clipped rect.
 opts.color = Vec4(0.8f, 0.1f, 0.2f, 1.0f);
-LinaVG::DrawRect(Vec2(min.x - 100, min.y - 100), Vec2(min.x + 100, min.y + 100), opts, 0.0f, 2);
+lvgDrawer.DrawRect(Vec2(min.x - 100, min.y - 100), Vec2(min.x + 100, min.y + 100), opts, 0.0f, 2);
 
 // Clipped circle.
-LinaVG::DrawCircle(max, 75, opts, 36, 0.0f, 0.0f, 360.0f, 2);
+lvgDrawer.DrawCircle(max, 75, opts, 36, 0.0f, 0.0f, 360.0f, 2);
 
 TextOptions textOpts;
 textOpts.font = m_defaultFont;
-LinaVG::DrawTextNormal("This text is clipped by the black rectangle.", Vec2(min.x - 50, min.y + 250), textOpts, 0.0f, 2);
+lvgDrawer.DrawTextNormal("This text is clipped by the black rectangle.", Vec2(min.x - 50, min.y + 250), textOpts, 0.0f, 2);
 
-LinaVG::SetClipPosX(0);
-LinaVG::SetClipPosY(0);
-LinaVG::SetClipSizeX(0);
-LinaVG::SetClipSizeY(0);
+lvgDrawer.SetClipPosX(0);
+lvgDrawer.SetClipPosY(0);
+lvgDrawer.SetClipSizeX(0);
+lvgDrawer.SetClipSizeY(0);
 ```
 
 ![image](https://user-images.githubusercontent.com/3519379/173237763-6676be83-4851-4053-b1a7-a8980d89fdd2.png)
