@@ -5,19 +5,18 @@ Below is a bare-minimum implementation steps for drawing with LinaVG. As said in
 // Include LinaVG
 #include "LinaVG.hpp"
 
-// Set the rendering backend, you either provide your own custom backend, or can make use of the example OpenGL backend provided in the Examples project.
-LinaVG::Backend::BaseBackend::SetBackend(new MyLinaVGBackend());
+LinaVG::Drawer lvgDrawer;
 
-// Init LinaVG
-LinaVG::Initialize();
+// Bind rendering functions to your backend
+lvgDrawer.GetCallbacks().drawDefault = std::bind(&GLBackend::DrawDefault, m_renderingBackend, std::placeholders::_1);
+lvgDrawer.GetCallbacks().drawGradient = std::bind(&GLBackend::DrawGradient, m_renderingBackend, std::placeholders::_1);
+lvgDrawer.GetCallbacks().drawTextured = std::bind(&GLBackend::DrawTextured, m_renderingBackend, std::placeholders::_1);
+lvgDrawer.GetCallbacks().drawSimpleText = std::bind(&GLBackend::DrawSimpleText, m_renderingBackend, std::placeholders::_1);
+lvgDrawer.GetCallbacks().drawSDFText = std::bind(&GLBackend::DrawSDFText, m_renderingBackend, std::placeholders::_1);
 
 // Your application loop
 while (m_applicationRunning)
 {
-
-    // Let LinaVG know that we are starting to render.
-    LinaVG::StartFrame();
-
     // Setup style, give a gradient color from red to blue.
     StyleOptions style;
     style.isFilled    = true;
@@ -27,17 +26,14 @@ while (m_applicationRunning)
     // Draw a 200x200 rectangle starting from 300, 300.
     const Vec2 min = Vec2(300, 300);
     const Vec2 max = Vec2(500, 500);
-    LinaVG::DrawRect(min, max, style);
+    lvgDrawer.DrawRect(min, max, style);
 
-    // Finally, flush all the buffers and render to screen.
-    LinaVG::Render();
+    // Flush buffers, this will call your callback functions.
+    lvgDrawer.FlushBuffers();
 
-    // Let LinaVG know that we are finishing this frame
-    LinaVG::EndFrame();
+    // Shrink buffers.
+    lvgDrawer.ResetFrame();
 }
-
-// Terminate LinaVG before exiting your application.
-LinaVG::Terminate();
 
 ```
 
