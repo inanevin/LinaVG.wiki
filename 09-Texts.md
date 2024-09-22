@@ -5,7 +5,8 @@ Prior to text rendering, you have to initialize font loading state and bind call
 ```cpp
 LinaVG::Text::Initialize(); // Do this only once for the app's lifetime.
 
-LinaVG::Text m_lvgText;
+LinaVG::Text m_lvgText; // this is your text object similar to Drawer API. Keep it alive through your app. You can have as many as you want, each one will have its own font and atlas management separately.
+
 m_lvgText.GetCallbacks().atlasNeedsUpdate = std::bind(&GLBackend::AtlasNeedsUpdate, m_renderingBackend, std::placeholders::_1);
 
 LinaVG::Text::Terminate(); // Do this only at app exit.
