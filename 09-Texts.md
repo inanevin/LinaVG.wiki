@@ -3,24 +3,24 @@ LinaVG supports both traditional and SDF texts. Both of them share common proper
 Prior to text rendering, you have to initialize font loading state and bind callback functions for buffering font atlas data.
 
 ```cpp
-LinaVG::Text::Initialize();
-LinaVG::Text::GetCallbacks().fontTextureBind = std::bind(&GLBackend::BindFontTexture, m_renderingBackend, std::placeholders::_1);
-LinaVG::Text::GetCallbacks().fontTextureCreate = std::bind(&GLBackend::CreateFontTexture, m_renderingBackend, std::placeholders::_1, std::placeholders::_2);
-LinaVG::Text::GetCallbacks().fontTextureBufferData =std::bind(&GLBackend::BufferFontTextureAtlas, m_renderingBackend, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4, std::placeholders::_5);
-LinaVG::Text::GetCallbacks().fontTextureBufferEnd = std::bind(&GLBackend::BufferEnded, m_renderingBackend);
+LinaVG::Text::Initialize(); // Do this only once for the app's lifetime.
+
+LinaVG::Text m_lvgText;
+m_lvgText.GetCallbacks().atlasNeedsUpdate = std::bind(&GLBackend::AtlasNeedsUpdate, m_renderingBackend, std::placeholders::_1);
+
+LinaVG::Text::Terminate(); // Do this only at app exit.
+
 ```
 
-When loading a font, LinaVG will adjust atlas configuration based on LinaVG::Config. It might ask you to create atlas textures, then buffer some glyph data into those textures given glyph size and offsets. By setting up above callbacks you can tie those actions to your own rendering backend.
-
-Above code initializes the text state, so don't forget to terminate it before your app exits.
+When loading fonts, LinaVG will call this callback whenever an internal atlas data changes. You need to create a texture in your gfx backend for every different Atlas* this function will pass, and whenever callback is triggered you need to update the data. You can fetch the current atlas data via:
 
 ```cpp
-LinaVG::Text::Terminate();
+uint8_t* data = atlas->GetData();
+size_t dataSz = atlas->GetSize().x * atlas->GetSize().y;
 ```
 
+
 ## Font Loading
-
-
 
 During your app lifetime you can use LoadFont function to load your target fonts. LinaVG uses FreeType for font loading, so you can check their [page](https://freetype.org/freetype2/docs/index.html) to learn about the supported formats.
 
