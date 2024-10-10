@@ -62,12 +62,12 @@ lvgDrawer.DrawTextNormal(u8"My test string", ....);
 
 For above C++11 where there is no implicit conversion between u8string and string, you can still encode your string into a wstring using wchars, and convert back to string/const char* and send it to DrawTextXXX functions.
 
-## Traditional Texts
+## Text Drawing
 
-Rendering simple texts is straight forward. You can call DrawTextNormal method to do so.
+Drawing texts are pretty straight-forward:
 
 ```cpp
-LINAVG_API void DrawTextNormal(const LINAVG_STRING& text, const Vec2& position, const TextOptions& opts, float rotateAngle = 0.0f, int drawOrder = 0);
+LINAVG_API void DrawText(const LINAVG_STRING& text, const Vec2& position, const TextOptions& opts, float rotateAngle = 0.0f, int drawOrder = 0);
 ```
 
 It accepts your text as string, a position, rotateAngle and drawOrder as other shapes & lines. One thing that has not been covered yet is it's style options, which is in its specific struct `TextOptions`.
@@ -85,9 +85,7 @@ Texts also support almost all other styling methods that are present in shapes. 
 * Drop shadow options such as color and offset.
 * Text alignment
 
-One thing you gotta keep in mind is setting the target font to use. If your application uses a single font, you can omit this. If you don't set the `font` property in TextOptions, it will always use the latest loaded font. 
-
-If you set a font handle, you have to make sure that that font was loaded as non-SDF (LoadFont -> loadAsSDF = false), otherwise the system will complain and won't draw.
+One thing you gotta keep in mind is making sure to set the target font to use. LinaVG will draw a traditional or an SDF text depending on how the font was loaded.
 
 ```cpp
 TextOptions textOpts;
@@ -140,92 +138,9 @@ LinaVG::DrawTextNormal("Same, but it's right alignment", startPos, textOpts, rot
 
 ## SDF Texts
 
-SDF texts stand for signed-distance-field text rendering. It's an alternative to bitmaps, and produce much higher quality results. The thing with the SDFs is that they will look the same quality even when you scale, zoom or transform them. It's a great method, especially to render high quality UI texts such as big titles, or 3D in-game texts. I would definitely suggest taking a look at [this Valve paper](https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf) for more information on them.
+SDF texts are drawn using the exact same API. Previously there was options inside TextOptions struct to determine SDF parameters. However SDF rendering falls under user-land code, since it involves shaders. So these are now removed. Now if you try to draw using an SDF font, you will always receive a single buffer for all your SDF draw requests. This might be optimal or not, depending on the user code and how your shaders draw the SDF. If you need different materials, you could always make use of `void* userData` pointer in TextOptions!
 
-In regards to LinaVG, rendering SDF texts is pretty similar to normal texts. Only thing you have to do is to make sure you load your font as SDF:
-
-```cpp
-titleFont = LinaVG::LoadFont("Resources/Fonts/SourceSansPro-Regular.ttf", true, 65);
-```
-
-Then, instead of TextOptions, you need to use `SDFTextOptions`, which is a subclass of TextOptions. So it includes all the functionality mentioned above such as colors, gradients, drop shadows, character & line spacing, alignment and wrapping. Additionally, it offers thickness, softness and outline parameters. You also need to use the DrawTextSDF function this time.
-
-```cpp
-startPos.y += 90;
-startPos.x                       = screenSize.x * 0.05f;
-const float    beforeSDFStartPos = startPos.y;
-SDFTextOptions sdfOpts;
-sdfOpts.font         = textDemoSDFFont;
-sdfOpts.sdfThickness = 0.55f;
-lvgDrawer.DrawTextSDF("An SDF text.", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y += 50;
-sdfOpts.sdfThickness  = 0.6f;
-sdfOpts.color.start   = Vec4(1, 0, 0, 1);
-sdfOpts.color.end     = Vec4(0, 0, 1, 1);
-lvgDrawer.DrawTextSDF("Thicker SDF text", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y += 50;
-sdfOpts.sdfThickness = 0.7f;
-sdfOpts.sdfSoftness  = 2.0f;
-sdfOpts.color        = Vec4(0.1f, 0.8f, 0.1f, 1.0f);
-lvgDrawer.DrawTextSDF("Smoother text", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y += 50;
-sdfOpts.color               = Vec4(1, 1, 1, 1);
-sdfOpts.sdfThickness        = 0.6f;
-sdfOpts.sdfSoftness         = 0.5f;
-sdfOpts.sdfOutlineThickness = 0.1f;
-sdfOpts.sdfOutlineColor     = Vec4(0, 0, 0, 1);
-lvgDrawer.DrawTextSDF("Outlined SDF text", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y += 50;
-sdfOpts.sdfThickness        = 0.8f;
-sdfOpts.sdfSoftness         = 0.5f;
-sdfOpts.sdfOutlineThickness = 0.3f;
-sdfOpts.sdfOutlineColor     = Vec4(0, 0, 0, 1);
-lvgDrawer.DrawTextSDF("Thicker outline.", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y += 50;
-sdfOpts.sdfDropShadowThickness = 0.6f;
-sdfOpts.dropShadowOffset       = Vec2(5, 5);
-sdfOpts.sdfOutlineThickness    = 0.0f;
-sdfOpts.sdfThickness           = 0.6f;
-lvgDrawer.DrawTextSDF("Drop shadow.", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y = beforeSDFStartPos;
-startPos.x += 550;
-sdfOpts.sdfDropShadowThickness = 0.0f;
-sdfOpts.sdfOutlineThickness    = 0.0f;
-sdfOpts.sdfThickness           = 0.6f;
-sdfOpts.wrapWidth              = 150;
-sdfOpts.alignment              = TextAlignment::Right;
-LinaVG::DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y = beforeSDFStartPos;
-startPos.x += 300;
-sdfOpts.wrapWidth      = 150;
-sdfOpts.alignment      = TextAlignment::Right;
-sdfOpts.newLineSpacing = 15;
-lvgDrawer.DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
-
-sdfOpts.sdfThickness           = 0.6f;
-sdfOpts.wrapWidth              = 150;
-sdfOpts.alignment              = TextAlignment::Right;
-lvgDrawer.DrawTextSDF("This is an SDF, wrapped and right aligned text.", startPos, sdfOpts, rotateAngle, 1);
-
-startPos.y = beforeSDFStartPos;
-startPos.x += 300;
-sdfOpts.wrapWidth      = 150;
-sdfOpts.alignment      = TextAlignment::Right;
-sdfOpts.newLineSpacing = 15;
-lvgDrawer.DrawTextSDF("Same, but a higher new line spacing.", startPos, sdfOpts, rotateAngle, 1);
-```
 ![image](https://user-images.githubusercontent.com/3519379/173236531-e559dc1a-430c-4212-ab21-3b37a9862bf4.png)
-
-As you can see, you can play with the `sdfXXX` parameters to customize the thickness and softness of the SDF texts. A thickness value of 0.5 will draw the text very similary to a non-SDF text. Depending on the font, below 0.5f might make it invisible, and 1.0f might make it a full-quad. Softness determines the blur of the text, and is rather kept small, such as around 0.2f and 0.4f.
-
-One non-intuitive thing about SDF texts is drop shadows. You would still use the drop shadow parameters given in the parent class TextOptions, however SDF texts have an additional parameter, called `sdfDropShadowThickness`, which acts as the `sdfThickness` parameter but for the drop-shadow text.
 
 ## Text Caching
 
