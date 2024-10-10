@@ -34,7 +34,7 @@ LinaVGFont* LoadFont(const char* file, bool loadAsSDF, BackendHandle uniqueID, i
 LinaVGFont* LoadFontFromMemory(void* data, size_t dataSize, bool loadAsSDF, BackendHandle uniqueID, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
 ```
 
-LoadFont functions returns the created font instance. When you want to draw using this font, make sure to set the TextOptions.font (or SDFTextOptions.font) parameter to the returned pointer.
+LoadFont functions returns the created font instance. When you want to draw using this font, make sure to set the TextOptions.font parameter to the returned pointer.
 
 **You are responsible for deleting the font pointers when you are done with LinaVG & terminated the system.**
 
@@ -148,7 +148,6 @@ If you are drawing around 500 or more texts per-frame, performance might get a s
 
 ```
 LinaVG::Config.textCachingEnabled = true;
-LinaVG::Config.textCachingSDFEnabled = true;
 ```
 
 By setting these two configs, before you initialize LinaVG, you can allow the system to cache calculated vertices for your strings. System keeps a map of hashed strings - vertex data on the background, and uses this data for drawing your text on the consecutive calls with the same strings. Of course this will leave a small memory footprint, but it's up to you to decide. My general advice would be anything above 300 visible texts per-frame should be cached, assuming they are static.
