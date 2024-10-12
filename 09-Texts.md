@@ -74,7 +74,7 @@ It accepts your text as string, a position, rotateAngle and drawOrder as other s
 
 ### TextOptions
 
-EDIT: Drop shadow related options are removed in latest versions of LinaVG. Users can control their own draw order to emulate drop-shadow in user-land code, or do it through their own shaders.
+**EDIT: Drop shadow related options are removed in latest versions of LinaVG. Users can control their own draw order to emulate drop-shadow in user-land code, or do it through their own shaders.**
 
 Texts also support almost all other styling methods that are present in shapes. You can use TextOptions struct to determine:
 
