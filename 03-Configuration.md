@@ -1,56 +1,38 @@
-LinaVG provides a variety of configuration variables to tweak the rendering logic. All these can be found under the **Configuration** struct in **Core/Common.hpp** file. Some of them are crucially important such as Display Config or Framebuffer Scale and this document goes over a few of those.
+LinaVG provides a variety of configuration variables to tweak the rendering logic. All these can be found under the **Configuration** struct in **Core/Common.hpp** file. A few examples of those:
 
-Current frame buffer scale is used to multiply the size of internal shapes, such as AA thickness, extruded lines etc. This scale factor corresponds to operating system's scaling factor on e.g. high-dpi screens.
-
-```cpp
-
-/// <summary>
-/// Set this to your application's framebuffer scale, e.g. OS scaling factor for high-dpi screens.
-/// </summary>
-float globalFramebufferScale = 1.0f;
-
-```
-
-You should update this variable whenever your frame buffer scale changes, most window management APIs, like GLFW, provide callbacks to receive this info.
-Also, all styling options have their own local version of `framebufferScale`, in case you are drawing multiple windows on multiple monitors.
-
-## AA
-
-You can set AA width by using:
 
 ```cpp
 
 /// <summary>
-/// Size multiplier for AA vertices.
+/// Used as an additional scale on AA thickness.
+/// All Style options also have their own/local framebuffer scale, which is multiplied by this value.
 /// </summary>
 float globalAAMultiplier = 1.0f;
 
-```
-
-Also, all styling options have their own local version of `aaMultiplier`, in case you are drawing multiple windows on multiple monitors and want to do local changes.
-
-## Unicode Fonts
-
-Normally unicode encoding for iterating chars in a given text is disabled. If your loaded font has non-ASCII characters, enable unicode encoding to support them. More information regarding this is given in LoadFont method.
-
-```cpp
+/// <summary>
+/// If the angle between two lines exceed this limit fall-back to bevel joints from miter joints.
+/// This is because miter joins the line points on intersection, ang with a very small angle (closer to 180) intersections get close to infinity.
+/// </summary>
+float miterLimit = 150;
 
 /// <summary>
-/// If true, texts will be drawn by interpreting each character w/ 32 bit encoding.
-/// Set this to true if you want to draw unicode characters.
-/// Also you need to load the glyph ranges using customRanges in LoadFont.
-/// Do not forget to send your text with in utf8-format, e.g. c++11 > u8"my string"
+/// Maximum size a font texture atlas can have, all atlasses are square, so this is used for both width and height.
+/// Increase if you are loading a lot of characters or fonts with big sizes (e.g. 100)
+/// You can use Internal::DrawDebugFontAtlas to visualize the atlas target font belongs to.
 /// </summary>
-bool useUnicodeEncoding = false;
+unsigned int maxFontAtlasSize = 768;
 
-```
+/// <summary>
+/// Every interval ticks system will garbage collect all vertex and index buffers, meaning that will clear all the arrays.
+/// On other ticks, arrays are simply resized to 0, avoiding re-allocations on the next frame.
+/// Set to 0 for instant flush on buffers at the end of every frame.
+/// </summary>
+int gcCollectInterval = 600;
 
-## Logging
-
-LinaVG uses two callback functions (std::function) to pass information about internal errors and info logs. Set these to your custom functions or lambdas to receive them.
-
-
-```cpp
+/// <summary>
+/// This amount of buffers are reserved upon Renderer initialization. Saves time from allocating/deallocating buffers in runtime.
+/// </summary>
+int defaultBufferReserve = 50;
 
 /// <summary>
 /// Set this to your own function to receive error callbacks from LinaVG.
@@ -61,6 +43,22 @@ std::function<void(const LINAVG_STRING&)> errorCallback;
 /// Set this to your own function to receive log callbacks from LinaVG.
 /// </summary>
 std::function<void(const LINAVG_STRING&)> logCallback;
+
+/// <summary>
+/// Enabling caching allows faster text rendering in exchange for more memory consumption.
+/// Note: dynamic texts you render will not benefit from this.
+/// </summary>
+bool textCachingEnabled = false;
+
+/// <summary>
+/// Initial reserve for normal text cache, will grow if needed.
+/// </summary>
+int textCacheReserve = 300;
+
+/// <summary>
+/// Every this amount of ticks the text caches will be cleared up to prevent memory bloating.
+/// </summary>
+int textCacheExpireInterval = 3000;
 
 ```
 
