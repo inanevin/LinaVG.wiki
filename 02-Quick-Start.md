@@ -7,12 +7,8 @@ Below is a bare-minimum implementation steps for drawing with LinaVG. As said in
 
 LinaVG::Drawer lvgDrawer;
 
-// Bind rendering functions to your backend
-lvgDrawer.GetCallbacks().drawDefault = std::bind(&GLBackend::DrawDefault, m_renderingBackend, std::placeholders::_1);
-lvgDrawer.GetCallbacks().drawGradient = std::bind(&GLBackend::DrawGradient, m_renderingBackend, std::placeholders::_1);
-lvgDrawer.GetCallbacks().drawTextured = std::bind(&GLBackend::DrawTextured, m_renderingBackend, std::placeholders::_1);
-lvgDrawer.GetCallbacks().drawSimpleText = std::bind(&GLBackend::DrawSimpleText, m_renderingBackend, std::placeholders::_1);
-lvgDrawer.GetCallbacks().drawSDFText = std::bind(&GLBackend::DrawSDFText, m_renderingBackend, std::placeholders::_1);
+// Bind draw callback.
+lvgDrawer.GetCallbacks().draw = std::bind(&GLBackend::DrawDefault, m_renderingBackend, std::placeholders::_1);
 
 // Your application loop
 while (m_applicationRunning)
