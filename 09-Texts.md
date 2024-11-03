@@ -40,7 +40,7 @@ void AddFontToAtlas(Font* font);
 LoadFont functions returns the created font instance. When you want to draw using this font, make sure to set the TextOptions.font parameter to the returned pointer. Before you could draw using the font, you will need to call AddFontToAtlas function to setup an appropriate atlas for your font. This is seperated from LoadFontXXX functions so that you could for example delegate the heavy work of loading the font on a different thread and add it to atlas when joined.
 
 **You are responsible for removing the fonts from atlases and deleting the pointers when you are done with the font.**
-
+```cpp
 // Before deleting the font make sure we remove it from LinaVG's atlas
 LinaVG::Text text;
 text.RemoveFontFromAtlas(m_font);
