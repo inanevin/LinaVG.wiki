@@ -32,9 +32,12 @@ LinaVGFont* LoadFont(const char* file, bool loadAsSDF, BackendHandle uniqueID, i
 
 // For loading from memory
 LinaVGFont* LoadFontFromMemory(void* data, size_t dataSize, bool loadAsSDF, BackendHandle uniqueID, int size = 48, GlyphEncoding* customRanges = nullptr, int customRangesSize = 0);
+
+// Fit the font into an appropriate atlas after loading
+void AddFontToAtlas(Font* font);
 ```
 
-LoadFont functions returns the created font instance. When you want to draw using this font, make sure to set the TextOptions.font parameter to the returned pointer.
+LoadFont functions returns the created font instance. When you want to draw using this font, make sure to set the TextOptions.font parameter to the returned pointer. Before you could draw using the font, you will need to call AddFontToAtlas function to setup an appropriate atlas for your font. This is seperated from LoadFontXXX functions so that you could for example delegate the heavy work of loading the font on a different thread and add it to atlas when joined.
 
 **You are responsible for deleting the font pointers when you are done with LinaVG & terminated the system.**
 
